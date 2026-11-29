@@ -1,7 +1,6 @@
-# Runs on Google Colab (T4 GPU). Versions used for the week-1 results:
-# torch 2.14.1, transformers 5.22.1, Python 3.13, ffmpeg 7.0.2 (static build with libopencore-amrnb)
-torch
-transformers>=4.40
+# Versions used for the reported results (Google Colab and Kaggle, NVIDIA T4)
+torch==2.14.1
+transformers==5.22.1
 soundfile
 scipy
 numpy
@@ -9,5 +8,6 @@ pandas
 matplotlib
 scikit-learn
 gdown
+huggingface_hub
 webrtc-noise-gain
-# System tools: ffmpeg (with libopencore_amrnb, libopus, libgsm) and opus-tools (opusenc/opusdec)
+# System tools: ffmpeg 7.0.2 with libopencore_amrnb, libvo_amrwbenc, libopus and libgsm; opus-tools (opusenc/opusdec); libopus0
