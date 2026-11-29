@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "call-channel-deepfake-drift: Code and results for a paired, layer-wise analysis of telephony effects on SSL speech deepfake detectors"
+type: software
+authors:
+  - family-names: Kaluarachchi
+    given-names: Kithmina K.
+    orcid: "https://orcid.org/0009-0006-9650-5813"
+    affiliation: "Informatics Institute of Technology, Colombo, Sri Lanka"
+  - family-names: Aponso
+    given-names: Achala
+    affiliation: "Curtin University, Bentley, WA, Australia"
+  - family-names: Edirisooriya
+    given-names: Maninda
+    affiliation: "Informatics Institute of Technology, Colombo, Sri Lanka"
+version: 1.2.1
+date-released: "2026-11-29"
+license: MIT
+repository-code: "https://github.com/Kithi12/call-channel-deepfake-drift"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24440109
+    description: "Concept DOI (all versions)"
