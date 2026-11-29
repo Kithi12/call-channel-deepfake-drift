@@ -9,9 +9,11 @@ authors:
     affiliation: "Informatics Institute of Technology, Colombo, Sri Lanka"
   - family-names: Aponso
     given-names: Achala
+    orcid: "https://orcid.org/0000-0002-7256-365X"
     affiliation: "Curtin University, Bentley, WA, Australia"
   - family-names: Edirisooriya
     given-names: Maninda
+    orcid: "https://orcid.org/0009-0007-0340-8940"
     affiliation: "Informatics Institute of Technology, Colombo, Sri Lanka"
 version: 1.2.1
 date-released: "2026-11-29"
