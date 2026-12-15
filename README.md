@@ -7,6 +7,7 @@ Code, notebooks and per-utterance results for:
 > K. K. Kaluarachchi, A. Aponso, and M. Edirisooriya, "Low-Bitrate Coding Pushes Genuine Speech Toward Spoof in Self-Supervised Deepfake Detectors: A Layer-Wise Analysis," submitted to *IEEE Access*, 2026.
 
 This release (**v1.3.0**) matches manuscript **v2.25**. No audio is redistributed: not from ASVspoof, RTCFake or ElevenLabs/Respeecher, and not our WhatsApp or SIM-call re-recordings.
+Version DOI of this release: [10.5281/zenodo.25228720](https://doi.org/10.5281/zenodo.25228720).
 
 **DOIs.** `10.5281/zenodo.24440109` is the *concept* DOI: it always resolves to the newest release (the badge above). Each release also has its own *version* DOI, shown on its Zenodo page. The paper cites the version DOI of the release that matches it.
 
