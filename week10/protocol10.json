@@ -1,0 +1,42 @@
+{
+ "written": "2026-12-13T16:42:29.845365Z",
+ "status": "exploratory re-analysis of the original 1,988 utterances (W10-3); held-out check on fresh utterances of the 34 test-half speakers (W10-4), which are new utterances, not new speakers",
+ "primary_outcomes": [
+  "paired genuine-vs-spoof score change",
+  "layer-17 axis intervention"
+ ],
+ "stages": [
+  "amrnb_4k75",
+  "g711u_loss10",
+  "opus_nb_8k",
+  "g711u"
+ ],
+ "geometry_layers": [
+  3,
+  7,
+  11,
+  17,
+  23
+ ],
+ "intervention_layers": [
+  17
+ ],
+ "axis": "u(l) = clean spoof mean - clean genuine mean on the fit half of the 1,988 utterances (speaker_split seed 1234)",
+ "intervention_sample": "400 genuine + 30 spoofed per attack from the week-7 fresh set, seed 2028",
+ "variants_added_to_clean": [
+  "zero",
+  "own drift d_i",
+  "own projected drift (d_i.u)u",
+  "own orthogonal remainder",
+  "random direction orthogonal to u, norm of the projected drift",
+  "projected drift shuffled within class",
+  "class-mixed mean drift v (the paper correction vector)"
+ ],
+ "variants_removed_from_call": [
+  "own projected drift",
+  "own drift",
+  "class-mixed mean drift v"
+ ],
+ "intervals": "95% percentile intervals, speakers resampled with all their utterances and channel copies (1,000 draws)",
+ "note": "per-utterance variants need the clean copy and are diagnostics, not deployable corrections"
+}

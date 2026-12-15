@@ -1,0 +1,11 @@
+{
+ "platform": "Kaggle",
+ "python": "3.12.13",
+ "torch": "2.12.1+cu130",
+ "cuda": "13.0",
+ "transformers": "5.27.1",
+ "numpy": "2.5.0",
+ "gpu": "NVIDIA L40",
+ "ffmpeg": "ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers",
+ "opusenc": "opusenc opus-tools 0.1.10 (using libopus 1.3.1)"
+}

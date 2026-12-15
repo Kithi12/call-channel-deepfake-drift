@@ -1,0 +1,57 @@
+{
+ "commits": {
+  "SSL_Anti-spoofing": "4acaa61dcef5f7610f43aa4d0b29c4559b970cd2",
+  "aasist": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1"
+ },
+ "checkpoints": {
+  "A": {
+   "file": "Best_LA_model_for_DF.pth",
+   "sha256": "1cf904f1d84c867c278cd42161df5367939d61cc28bfefd239bc995af59c2804",
+   "bytes": 1271642081
+  },
+  "B": {
+   "file": "LA_model.pth",
+   "sha256": "bd6f36097259fe54e7004eb983651e5304d807be81156dbd04faccb70d91e10c",
+   "bytes": 1271633441
+  },
+  "SLS": {
+   "file": "MMpaper_model.pth",
+   "sha256": "0d315184aa8e6f017ea72c4d2458c11bae8f07fd743fe860a3aa932e36135fa6",
+   "bytes": 1363354095
+  }
+ },
+ "pilot_lib_sha256": "2550494589bb8b087ef539e5e0e257fdbf3ff95de0f541b9dd56f15e80c6ae34",
+ "subset_sha256": "fa7337731ced0638e0bff30cf8a869bf0a6ee531150a3dea197500854b5dd66c",
+ "split": {
+  "fit": {
+   "speakers": 33,
+   "genuine": 544,
+   "spoofed": 519,
+   "speakers_with_genuine": 33,
+   "speakers_with_spoof": 23
+  },
+  "test": {
+   "speakers": 34,
+   "genuine": 456,
+   "spoofed": 469,
+   "speakers_with_genuine": 34,
+   "speakers_with_spoof": 25
+  }
+ },
+ "eval_protocol_speakers_total": 67,
+ "eval_protocol_genuine_speakers": 67,
+ "checks": {
+  "fit_test_speakers_disjoint": true,
+  "subset_utterances_unique": true,
+  "eval_ids_are_LA_E": true,
+  "dev_ids_are_LA_D": true,
+  "dev_eval_speakers_disjoint": true,
+  "protocol_found_for_all_subset_utts": true,
+  "labels_match_protocol": 1.0,
+  "speakers_match_protocol": 1.0,
+  "attacks_match_protocol": 1.0,
+  "fresh_disjoint_from_subset": true,
+  "fresh_speakers_in_test_half_only": true
+ },
+ "fresh_manifest_sha256_of_utt_list": "bf0aa43471e15ffe5f973f22b0dfae32525d0e645aa0bf103d300e1021a278a6"
+}
