@@ -1,4 +1,4 @@
-cff-version: 1.3.0
+cff-version: 1.2.0
 message: "If you use this software or its results, please cite it as below."
 title: "call-channel-deepfake-drift: Code and results for a paired, layer-wise analysis of telephony effects on SSL speech deepfake detectors"
 type: software
@@ -15,8 +15,8 @@ authors:
     given-names: Maninda
     orcid: "https://orcid.org/0009-0007-0340-8940"
     affiliation: "Informatics Institute of Technology, Colombo, Sri Lanka"
-version: 1.2.1
-date-released: "2026-12-15"
+version: 1.3.1
+date-released: 2026-12-16
 license: MIT
 repository-code: "https://github.com/Kithi12/call-channel-deepfake-drift"
 identifiers:
