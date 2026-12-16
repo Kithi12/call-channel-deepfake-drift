@@ -121,8 +121,8 @@ Notes: G.711 frame loss is seeded per utterance. Outside week 7, Opus packet los
 
 ## Version history
 
-- **v1.3.1** (December 2026, manuscript v2.32): layer-9 rerun of the HuBERT/WavLM intervention (`week9/axis_split_L9.csv`, notebook `week9_layer9_rerun.ipynb`; the three Opus packet-loss stages did not run there, so its 22-stage tables are not used), plotting script for Fig. 2, corrected dates of no-call recordings 1–3 in `week8/call_log.csv`, citation metadata fixed.
-- **v1.3.0** (December 2026, manuscript v2.25): verification runs and new real-call data for the IEEE Access revision.
+- **v1.3.1** (December 2026): layer-9 rerun of the HuBERT/WavLM intervention (`week9/axis_split_L9.csv`, notebook `week9_layer9_rerun.ipynb`; the three Opus packet-loss stages did not run there, so its 22-stage tables are not used), plotting script for Fig. 2, corrected dates of no-call recordings 1–3 in `week8/call_log.csv`, citation metadata fixed.
+- **v1.3.0** (December 2026): verification runs and new real-call data for the IEEE Access revision.
   - `week9/`: HuBERT Large and WavLM Large frozen-backbone checks (Sec. VI-D).
   - `week10/`: port parity against the original code, provenance and checkpoint hashes, the speaker split, speaker-resampled geometry intervals, and the per-utterance intervention with controls for A, B and XLSR-SLS (Table 5).
   - `week10/analysis/`: speaker-clustered bootstrap of the behavioural results, predictor baselines (size-only, always-safe) and local parity checks.
@@ -130,7 +130,7 @@ Notes: G.711 frame loss is seeded per utterance. Outside week 7, Opus packet los
   - `notebooks/`: week 8 (SIM and crop-shift), week 9 and week 10 notebooks, with Drive links blank.
   - `tools/thunder/`: scripts for running the notebooks on a rented GPU.
   - Table numbers updated: the new Table 5 (per-utterance intervention) moves corrections by layer to Table 6; the old axis-split table is now in the text of Sec. V-B.
-- **v1.2.1** (manuscript v2.16): weeks 1 to 8.
+- **v1.2.1**: weeks 1 to 8.
 
 ## Citation
 
