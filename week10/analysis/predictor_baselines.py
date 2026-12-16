@@ -1,4 +1,4 @@
-"""Sir's task 4 (part 1): the axis-drift predictor against simple baselines, all fitted on the same 22 stages.
+"""The axis-drift predictor against simple baselines, all fitted on the same 22 stages.
 Predictors of genuine rejection (test half, clean development threshold):
   always_safe   predict 0
   constant      mean rejection over the training stages

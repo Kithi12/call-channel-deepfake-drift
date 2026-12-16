@@ -1,5 +1,4 @@
-"""Forward-equivalence test of our Hugging Face port against the ORIGINAL fairseq implementations
-(sir's task 1), run with random weights so that every parameter is exercised:
+"""Forward-equivalence test of our Hugging Face port against the ORIGINAL fairseq implementations, run with random weights so that every parameter is exercised:
   * Tak et al.'s SSL-AASIST (model.py, fairseq commit a540213 as bundled in their repository)
   * Zhang et al.'s XLSR-SLS (model.py, with the one-line fairseq change bundled in their repository)
 Each original model is built, given random weights (LayerNorm, BatchNorm statistics and biases included), saved in the

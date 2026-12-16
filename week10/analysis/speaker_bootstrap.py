@@ -1,4 +1,4 @@
-"""Sir's task 2: speaker-clustered paired bootstrap for the behavioural results (A, B, XLSR-SLS).
+"""Speaker-clustered paired bootstrap for the behavioural results (A, B, XLSR-SLS).
 Each draw resamples the 67 evaluation speakers with replacement and keeps every utterance of a drawn
 speaker (genuine and spoof, all channel copies) together, so stage-minus-clean differences stay paired.
 Usage: python3 speaker_bootstrap.py <repo dir> <out.csv> [n_draws]"""
