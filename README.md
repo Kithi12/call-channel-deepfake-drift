@@ -63,7 +63,7 @@ tools/thunder/      scripts used to run notebooks on a rented GPU (Thunder Compu
 | Sec. IV-I (controlled packet loss) | `week7/packet_loss_controlled.csv` |
 | Fig. 2, Sec. V-A, V-C (layer geometry, probes; plot: `python week2/plot_fig2.py week2/inside_geometry.csv fig2.pdf`) | `week2/inside_geometry.csv`, `week2/inside_probes.csv`, `week04/geometry_all_stages.csv`; speaker-resampled intervals: `week10/geometry_speaker_intervals.csv` |
 | Fig. 3 (noise vs coding by layer) | `week5/heldout_stages.csv` (columns `proj_L0`...`proj_L23`), `week04/geometry_all_stages.csv` |
-| Table 5, Sec. V-B (per-utterance intervention with controls) | `week10/intervention_results.csv`; per utterance: `week10/intervention_scores_<A,B,SLS>_L17_<stage>.csv`; sample and protocol: `week10/intervention_sample.csv`, `week10/protocol10.json`; earlier transplant: `week5/transplant_by_layer.csv`, `week04/axis_split.csv` |
+| Table 5, Sec. V-B (per-utterance intervention with controls) | `week10/intervention_results_v2.csv`; per utterance: `week10/intervention_scores_<A,B,SLS>_L17_<stage>.csv`; sample and protocol: `week10/intervention_sample.csv`, `week10/protocol10.json`; earlier transplant: `week5/transplant_by_layer.csv`, `week04/axis_split.csv` |
 | Sec. V-D (nearest attacks) | `week5/nearest_attack.csv` |
 | Table 6 (corrections by layer) | `week2/test_time_fix.csv`, `week3/layer_sweep.csv` |
 | Fig. 4 (layer sweep, chosen layer) | `week3/layer_sweep.csv`, `week3/chosen_layers.json`; other splits: `week5/multi_split_layer_choice.csv` |
