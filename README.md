@@ -6,7 +6,7 @@ Code, notebooks and per-utterance results for:
 
 > K. K. Kaluarachchi, A. Aponso, and M. Edirisooriya, "Low-Bitrate Coding Pushes Genuine Speech Toward Spoof in Self-Supervised Deepfake Detectors: A Layer-Wise Analysis," submitted to *IEEE Access*, 2026.
 
-This release (**v1.3.1**) matches the manuscript submitted to *IEEE Access* in December 2026; the results are those of v1.3.0, with the layer-9 rerun added. No audio is redistributed: not from ASVspoof, RTCFake or ElevenLabs/Respeecher, and not our WhatsApp or SIM-call re-recordings.
+This release (v1.4.0) matches the manuscript submitted to IEEE Access in December 2026; it adds the frozen XLS-R control (Section VI-D) to v1.3.1. No audio is redistributed: not from ASVspoof, RTCFake or ElevenLabs/Respeecher, and not our WhatsApp or SIM-call re-recordings.
 Version DOI of the latest release: [10.5281/zenodo.25285772](https://doi.org/10.5281/zenodo.25285772).
 
 **DOIs.** `10.5281/zenodo.24440109` is the *concept* DOI: it always resolves to the newest release (the badge above). Each release also has its own *version* DOI, shown on its Zenodo page. The paper cites the version DOI of the release that matches it.
@@ -125,6 +125,7 @@ Notes: G.711 frame loss is seeded per utterance. Outside week 7, Opus packet los
 
 ## Version history
 
+- **v1.4.0** (December 2026): frozen, pretrained XLS-R 300M with the same head and training clips as HuBERT and WavLM (`week9_xlsr/`, Section VI-D); call log carrier fields completed.
 - **v1.3.1** (December 2026): layer-9 rerun of the HuBERT/WavLM intervention (`week9/axis_split_L9.csv`, notebook `week9_layer9_rerun.ipynb`; the three Opus packet-loss stages did not run there, so its 22-stage tables are not used), plotting script for Fig. 2, corrected dates of no-call recordings 1–3 in `week8/call_log.csv`, citation metadata fixed.
 - **v1.3.0** (December 2026): verification runs and new real-call data for the IEEE Access revision.
   - `week9/`: HuBERT Large and WavLM Large frozen-backbone checks (Sec. VI-D).
