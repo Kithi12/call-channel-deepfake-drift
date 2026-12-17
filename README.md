@@ -38,10 +38,13 @@ week8/              own calls: WhatsApp (playlist manifest, call log, alignment,
                     drift by layer, call-level statistics), SIM calls (sim_*), crop-shift check (cropshift_*)
 week9/              HuBERT Large and WavLM Large: trained heads, behaviour, geometry,
                     axis/orthogonal intervention, drift-to-damage ranks
+week9_xlsr/         frozen, pretrained XLS-R 300M with the same head and training clips:
+                    behaviour, geometry, axis/orthogonal intervention, drift-to-damage ranks
 week10/             verification runs: port parity, provenance, speaker split, speaker-resampled
                     geometry, per-utterance intervention with controls (A, B, XLSR-SLS)
 week10/analysis/    speaker-clustered bootstrap, predictor baselines, local parity checks
-tools/thunder/      scripts used to run notebooks on a rented GPU (Thunder Compute, NVIDIA L40)
+tools/thunder/      scripts used to run notebooks on a rented GPU (Thunder Compute,
+                    NVIDIA L40 and RTX A6000)
 ```
 
 ## Which file reproduces what (numbering as in the submitted manuscript)
@@ -95,6 +98,7 @@ Scores are each detector's bona fide logit (higher = more genuine). Rates use ea
 | `week8_cropshift_sim_kaggle.ipynb` | Colab, T4 | `week8/` (`sim_*`, `cropshift_*`) |
 | `week9_backbones_kaggle.ipynb` | Kaggle, GPU | `week9/` |
 | `week9_layer9_rerun.ipynb` (reuses the saved heads) | Thunder Compute, RTX A6000 | `week9/axis_split_L9.csv` |
+| `week9_xlsr_frozen.ipynb` (frozen XLS-R control, Section VI-D) | Thunder Compute, RTX A6000 | `week9_xlsr/` |
 | `week10_verification_kaggle.ipynb` (`week10_verification_colab.ipynb` on Colab) | Thunder Compute, L40 | `week10/` |
 
 Each notebook skips steps whose outputs already exist. Where a notebook expects data from Google Drive, the link is replaced by `<YOUR_GOOGLE_DRIVE_LINK>` or left blank: put your own copy of the data there, or attach it as a Kaggle Dataset. To run a notebook on a rented GPU with the same `/kaggle/...` paths, see `tools/thunder/` (`bash thunder_setup.sh "<DRIVE_FOLDER_LINK>"`, then `bash thunder_run.sh <notebook>`).
