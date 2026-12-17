@@ -100,6 +100,7 @@ Scores are each detector's bona fide logit (higher = more genuine). Rates use ea
 | `week9_layer9_rerun.ipynb` (reuses the saved heads) | Thunder Compute, RTX A6000 | `week9/axis_split_L9.csv` |
 | `week9_xlsr_frozen.ipynb` (frozen XLS-R control, Section VI-D) | Thunder Compute, RTX A6000 | `week9_xlsr/` |
 | `week10_verification_kaggle.ipynb` (`week10_verification_colab.ipynb` on Colab) | Thunder Compute, L40 | `week10/` |
+| `week10b_removal_controls_colab.ipynb` (removal controls, XLSR-SLS logit margin; Table 5) | Colab, T4 | `week10/*_v2*` |
 
 Each notebook skips steps whose outputs already exist. Where a notebook expects data from Google Drive, the link is replaced by `<YOUR_GOOGLE_DRIVE_LINK>` or left blank: put your own copy of the data there, or attach it as a Kaggle Dataset. To run a notebook on a rented GPU with the same `/kaggle/...` paths, see `tools/thunder/` (`bash thunder_setup.sh "<DRIVE_FOLDER_LINK>"`, then `bash thunder_run.sh <notebook>`).
 
