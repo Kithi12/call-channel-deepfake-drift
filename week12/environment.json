@@ -1,0 +1,9 @@
+{
+ "python": "3.12.13",
+ "torch": "2.12.1+cu130",
+ "gpu": "NVIDIA RTX A6000",
+ "commits": {
+  "SSL_Anti-spoofing": "4acaa61dcef5f7610f43aa4d0b29c4559b970cd2",
+  "aasist": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1"
+ }
+}

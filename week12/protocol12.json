@@ -1,0 +1,30 @@
+{
+ "written": "before any week-12 training or result",
+ "question": "Does codec-augmented fine-tuning remove the on-axis drift of genuine speech, or only keep scores above the threshold?",
+ "start": "checkpoint A (Best_LA_model_for_DF.pth), all weights trainable",
+ "runs": {
+  "codec": "each training clip replaced by its coded copy with probability 0.5; codec drawn once per clip (seed 2029) from ['amrnb_4k75', 'amrnb_7k4', 'amrnb_12k2', 'opus_nb_8k', 'g711u_loss10']",
+  "control": "identical, never coded (separates codec exposure from extra training)"
+ },
+ "common": {
+  "data": "ASVspoof 2019 LA train, 25,380 clips",
+  "rawboost": "Tak et al. setting 3 (SSI additive noise), applied after coding",
+  "crop": "first 64,600 samples, short clips tiled (Tak et al.)",
+  "optimiser": "Adam, lr 1e-06, weight decay 1e-4",
+  "loss": "cross-entropy weighted 0.1 spoof / 0.9 bona fide",
+  "batch": 14,
+  "epochs": 4,
+  "selection": "none: the final epoch of each run is evaluated (fixed in advance)",
+  "seed": 1234,
+  "dropout": "off, as in the released configuration we load (dropout, layer drop and SpecAugment 0)"
+ },
+ "evaluation": {
+  "thresholds": "each model its own clean-dev EER threshold on the 1,000 dev utterances",
+  "stages": "the 22 call stages on the 1,988 utterances; seen codecs = the training pool, the rest unseen",
+  "geometry": "drift along each model's own clean class-mean axis (fit half) at layers [3, 7, 11, 17, 21, 23]",
+  "intervention": "layer 17, test half, stages ['amrnb_4k75', 'g711u_loss10', 'opus_nb_8k']: axis component and norm-matched orthogonal part, added to clean and removed from call",
+  "confirmatory": "the 2,995 fresh utterances of Table 9 under the three core stages"
+ },
+ "checkpoint_A_sha256": "1cf904f1d84c867c278cd42161df5367939d61cc28bfefd239bc995af59c2804",
+ "train_protocol_sha256": "65a289e4009400b42bb4f1e47ac60938d93f7f595452d1f220d35defc3de8ab8"
+}

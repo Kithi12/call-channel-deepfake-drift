@@ -1,0 +1,45 @@
+{
+ "written": "before any week-11 result was computed",
+ "layer": 17,
+ "axis": "clean ASVspoof 2019 spoof mean minus genuine mean, fit half of the 1,988 utterances (speaker_split seed 1234), per detector",
+ "reference_copy": {
+  "whatsapp": "no-call recording",
+  "sim2g": "no-call recording",
+  "sim4g": "no-call recording",
+  "rtcfake": "offline original"
+ },
+ "variants_added_to_reference": [
+  "own drift",
+  "axis component",
+  "orthogonal remainder",
+  "orthogonal remainder rescaled to the axis component (norm-matched)",
+  "axis component shuffled within class",
+  "random directions orthogonal to the axis, one norm for every clip (5 draws)"
+ ],
+ "variants_removed_from_call": [
+  "own drift",
+  "axis component",
+  "orthogonal remainder",
+  "norm-matched orthogonal",
+  "equal-norm random"
+ ],
+ "intervals": "95% percentile intervals, call-level bootstrap for own calls (playlists), pair-level for RTCFake (1,000 draws)",
+ "dose_response": {
+  "doses": [
+   0.25,
+   0.5,
+   0.75,
+   1.0,
+   1.25,
+   1.5,
+   2.0
+  ],
+  "stages": [
+   "amrnb_4k75",
+   "g711u_loss10",
+   "opus_nb_8k"
+  ],
+  "sample": "test half of the 1,988 utterances"
+ },
+ "note": "per-clip variants need the reference copy and are diagnostics, not deployable corrections"
+}

@@ -1,0 +1,282 @@
+WEEK 11: interventions on real call pairs, and the dose-response curve
+{
+ "written": "before any week-11 result was computed",
+ "layer": 17,
+ "axis": "clean ASVspoof 2019 spoof mean minus genuine mean, fit half of the 1,988 utterances (speaker_split seed 1234), per detector",
+ "reference_copy": {
+  "whatsapp": "no-call recording",
+  "sim2g": "no-call recording",
+  "sim4g": "no-call recording",
+  "rtcfake": "offline original"
+ },
+ "variants_added_to_reference": [
+  "own drift",
+  "axis component",
+  "orthogonal remainder",
+  "orthogonal remainder rescaled to the axis component (norm-matched)",
+  "axis component shuffled within class",
+  "random directions orthogonal to the axis, one norm for every clip (5 draws)"
+ ],
+ "variants_removed_from_call": [
+  "own drift",
+  "axis component",
+  "orthogonal remainder",
+  "norm-matched orthogonal",
+  "equal-norm random"
+ ],
+ "intervals": "95% percentile intervals, call-level bootstrap for own calls (playlists), pair-level for RTCFake (1,000 draws)",
+ "dose_response": {
+  "doses": [
+   0.25,
+   0.5,
+   0.75,
+   1.0,
+   1.25,
+   1.5,
+   2.0
+  ],
+  "stages": [
+   "amrnb_4k75",
+   "g711u_loss10",
+   "opus_nb_8k"
+  ],
+  "sample": "test half of the 1,988 utterances"
+ },
+ "note": "per-clip variants need the reference copy and are diagnostics, not deployable corrections"
+}
+
+ENVIRONMENT:
+{
+ "platform": "Kaggle",
+ "python": "3.12.13",
+ "torch": "2.12.1+cu130",
+ "gpu": "NVIDIA RTX A6000"
+}
+
+REPRODUCED (share of the genuine-score drop, added to the reference copy):
+model                                 A      B    SLS   SLSm
+set      variant                                            
+rtcfake  add_orth_normmatched     0.141  0.061 -0.010  0.015
+         add_orthogonal           0.204  0.099 -0.008  0.018
+         add_own_drift            0.824  0.545  0.776  0.733
+         add_projected            0.631  0.463  0.748  0.714
+         add_projected_shuffled   0.640  0.456  0.764  0.756
+         add_random_equalnorm    -0.007  0.007 -0.005  0.012
+sim2g    add_orth_normmatched     7.256  0.149 -0.004  0.052
+         add_orthogonal          14.228  0.172  0.005  0.096
+         add_own_drift          -47.520  0.761  0.869  0.913
+         add_projected          -50.458  0.639  0.900  0.914
+         add_projected_shuffled -35.565  0.622  0.865  0.825
+         add_random_equalnorm     2.008  0.014 -0.000  0.017
+sim4g    add_orth_normmatched     0.383  0.143 -0.000  0.044
+         add_orthogonal           1.080  0.216  0.007  0.115
+         add_own_drift           -4.421  0.851  0.769  0.861
+         add_projected           -4.727  0.643  0.778  0.817
+         add_projected_shuffled  -2.653  0.639  0.867  0.750
+         add_random_equalnorm     0.164  0.013  0.000  0.013
+whatsapp add_orth_normmatched    -0.284  0.197 -0.017  0.001
+         add_orthogonal          -0.234  0.298 -0.040  0.002
+         add_own_drift            3.712  0.920  0.686  0.716
+         add_projected            3.629  0.646  0.741  0.739
+         add_projected_shuffled   2.727  0.657  0.782  0.716
+         add_random_equalnorm    -0.210  0.020 -0.001  0.026
+
+RECOVERED (removed from the call copy):
+model                                  A      B    SLS   SLSm
+set      variant                                             
+rtcfake  remove_orth_normmatched   0.112  0.036  0.019  0.011
+         remove_orthogonal         0.189  0.066  0.012 -0.016
+         remove_own_drift          0.793  0.496  0.790  0.610
+         remove_projected          0.607  0.413  0.806  0.631
+         remove_random_equalnorm   0.004 -0.003  0.008 -0.004
+sim2g    remove_orth_normmatched   8.882  0.029 -0.050 -0.024
+         remove_orthogonal        13.940  0.051 -0.030 -0.013
+         remove_own_drift        -48.864  0.824  0.958  0.699
+         remove_projected        -59.780  0.626  0.956  0.688
+         remove_random_equalnorm  -1.563  0.003  0.041  0.022
+sim4g    remove_orth_normmatched   0.886  0.085 -0.021 -0.009
+         remove_orthogonal         1.396  0.148 -0.005 -0.000
+         remove_own_drift         -4.187  0.942  0.971  0.650
+         remove_projected         -5.263  0.747  0.976  0.616
+         remove_random_equalnorm  -0.067 -0.004  0.027  0.015
+whatsapp remove_orth_normmatched   0.007  0.119 -0.077 -0.036
+         remove_orthogonal         0.364  0.213 -0.116 -0.079
+         remove_own_drift          4.497  0.876  0.717  0.432
+         remove_projected          4.188  0.588  0.819  0.509
+         remove_random_equalnorm   0.110 -0.006  0.043  0.013
+
+EER AND REAL CALLERS REJECTED:
+                                    eer                      real_rejected                     
+model                                 A      B    SLS   SLSm             A      B    SLS   SLSm
+set      variant                                                                               
+rtcfake  add_orth_normmatched     0.315  0.305  0.313  0.313         0.215  0.167  0.077  0.077
+         add_orthogonal           0.309  0.303  0.305  0.305         0.217  0.175  0.077  0.077
+         add_own_drift            0.295  0.311  0.290  0.290         0.330  0.228  0.161  0.161
+         add_projected            0.288  0.313  0.284  0.284         0.288  0.223  0.152  0.152
+         add_projected_shuffled   0.317  0.309  0.282  0.282         0.322  0.209  0.157  0.157
+         add_random_equalnorm     0.301  0.306  0.312  0.312         0.204  0.158  0.082  0.082
+         call                     0.288  0.328  0.284  0.284         0.319  0.324  0.175  0.175
+         reference                0.303  0.307  0.313  0.313         0.207  0.161  0.084  0.084
+         remove_orth_normmatched  0.282  0.328  0.280  0.280         0.296  0.324  0.182  0.182
+         remove_orthogonal        0.288  0.328  0.282  0.282         0.296  0.313  0.182  0.182
+         remove_own_drift         0.299  0.320  0.296  0.296         0.173  0.232  0.086  0.086
+         remove_projected         0.296  0.324  0.290  0.290         0.194  0.251  0.075  0.075
+         remove_random_equalnorm  0.286  0.329  0.284  0.284         0.320  0.324  0.175  0.175
+sim2g    add_orth_normmatched     0.133  0.013  0.080  0.080         0.253  0.000  0.027  0.027
+         add_orthogonal           0.160  0.013  0.067  0.067         0.240  0.000  0.027  0.027
+         add_own_drift            0.267  0.000  0.133  0.133         0.573  0.000  0.133  0.133
+         add_projected            0.320  0.000  0.147  0.147         0.733  0.013  0.240  0.240
+         add_projected_shuffled   0.413  0.027  0.253  0.253         0.613  0.027  0.307  0.307
+         add_random_equalnorm     0.128  0.013  0.069  0.069         0.237  0.000  0.029  0.029
+         call                     0.307  0.053  0.173  0.173         0.000  0.347  0.240  0.240
+         reference                0.120  0.013  0.080  0.080         0.240  0.000  0.027  0.027
+         remove_orth_normmatched  0.373  0.040  0.213  0.213         0.160  0.347  0.293  0.293
+         remove_orthogonal        0.387  0.040  0.227  0.227         0.173  0.347  0.307  0.307
+         remove_own_drift         0.107  0.000  0.080  0.080         0.000  0.000  0.013  0.013
+         remove_projected         0.133  0.000  0.067  0.067         0.000  0.000  0.000  0.000
+         remove_random_equalnorm  0.323  0.043  0.184  0.184         0.013  0.331  0.197  0.197
+sim4g    add_orth_normmatched     0.160  0.013  0.067  0.067         0.267  0.000  0.027  0.027
+         add_orthogonal           0.173  0.013  0.040  0.040         0.253  0.000  0.013  0.013
+         add_own_drift            0.253  0.000  0.107  0.107         0.507  0.000  0.027  0.027
+         add_projected            0.320  0.013  0.120  0.120         0.573  0.013  0.093  0.093
+         add_projected_shuffled   0.347  0.013  0.213  0.213         0.573  0.013  0.160  0.160
+         add_random_equalnorm     0.125  0.013  0.069  0.069         0.240  0.000  0.027  0.027
+         call                     0.240  0.027  0.147  0.147         0.013  0.133  0.053  0.053
+         reference                0.120  0.013  0.080  0.080         0.240  0.000  0.027  0.027
+         remove_orth_normmatched  0.320  0.040  0.160  0.160         0.040  0.120  0.067  0.067
+         remove_orthogonal        0.347  0.027  0.173  0.173         0.053  0.133  0.093  0.093
+         remove_own_drift         0.120  0.000  0.067  0.067         0.000  0.000  0.013  0.013
+         remove_projected         0.120  0.000  0.053  0.053         0.000  0.000  0.000  0.000
+         remove_random_equalnorm  0.267  0.037  0.139  0.139         0.019  0.123  0.051  0.051
+whatsapp add_orth_normmatched     0.187  0.013  0.093  0.093         0.253  0.000  0.013  0.013
+         add_orthogonal           0.187  0.013  0.080  0.080         0.253  0.000  0.013  0.013
+         add_own_drift            0.173  0.000  0.040  0.040         0.627  0.040  0.147  0.147
+         add_projected            0.173  0.013  0.027  0.027         0.653  0.027  0.173  0.173
+         add_projected_shuffled   0.213  0.013  0.093  0.093         0.600  0.013  0.240  0.240
+         add_random_equalnorm     0.123  0.013  0.069  0.069         0.232  0.000  0.029  0.029
+         call                     0.120  0.027  0.040  0.040         0.213  0.067  0.173  0.173
+         reference                0.120  0.013  0.080  0.080         0.240  0.000  0.027  0.027
+         remove_orth_normmatched  0.107  0.027  0.040  0.040         0.267  0.053  0.213  0.213
+         remove_orthogonal        0.107  0.027  0.040  0.040         0.240  0.053  0.213  0.213
+         remove_own_drift         0.080  0.000  0.067  0.067         0.027  0.000  0.027  0.027
+         remove_projected         0.107  0.000  0.080  0.080         0.013  0.000  0.013  0.013
+         remove_random_equalnorm  0.104  0.019  0.051  0.051         0.203  0.072  0.157  0.157
+
+GEOMETRY AT LAYER 17:
+     set model  variant  n_draws  genuine_cos_mean_drift  spoof_cos_mean_drift  genuine_axis_share_median  genuine_drift_norm_mean  spoof_drift_norm_mean
+whatsapp     A geometry        0                   0.512                 0.682                      0.527                   33.340                 30.624
+whatsapp     B geometry        0                   0.610                 0.735                      0.509                   29.834                 35.661
+whatsapp   SLS geometry        0                   0.522                 0.786                      0.454                   33.116                 37.986
+whatsapp  SLSm geometry        0                   0.522                 0.786                      0.454                   33.116                 37.986
+   sim2g     A geometry        0                   0.459                -0.164                      0.346                   39.809                 34.735
+   sim2g     B geometry        0                   0.708                 0.620                      0.648                   40.328                 33.008
+   sim2g   SLS geometry        0                   0.611                 0.139                      0.541                   42.642                 37.153
+   sim2g  SLSm geometry        0                   0.611                 0.139                      0.541                   42.642                 37.153
+   sim4g     A geometry        0                   0.377                -0.240                      0.365                   37.218                 32.195
+   sim4g     B geometry        0                   0.621                 0.615                      0.548                   34.044                 31.305
+   sim4g   SLS geometry        0                   0.492                 0.031                      0.427                   38.039                 34.566
+   sim4g  SLSm geometry        0                   0.492                 0.031                      0.427                   38.039                 34.566
+ rtcfake     A geometry        0                   0.719                 0.840                      0.522                   14.756                 15.080
+ rtcfake     B geometry        0                   0.632                 0.677                      0.425                   11.485                 11.172
+ rtcfake   SLS geometry        0                   0.686                 0.869                      0.400                   14.415                 16.810
+ rtcfake  SLSm geometry        0                   0.686                 0.869                      0.400                   14.415                 16.810
+
+DOSE-RESPONSE (test half, simulated core stages):
+                                     eer  genuine_drop_share  real_rejected
+model stage        component dose                                          
+A     amrnb_4k75   axis      0.00  0.000               0.000          0.000
+                             0.25  0.000               0.028          0.000
+                             0.50  0.000               0.270          0.000
+                             0.75  0.011               0.640          0.033
+                             1.00  0.040               0.878          0.318
+                             1.25  0.134               0.967          0.721
+                             1.50  0.252               0.998          0.879
+                             2.00  0.326               1.010          0.980
+      g711u_loss10 axis      0.00  0.000               0.000          0.000
+                             0.25  0.000               0.014          0.000
+                             0.50  0.000               0.135          0.000
+                             0.75  0.002               0.410          0.009
+                             1.00  0.009               0.687          0.068
+                             1.25  0.042               0.871          0.296
+                             1.50  0.111               0.968          0.561
+                             2.00  0.258               1.050          0.818
+      opus_nb_8k   axis      0.00  0.000               0.000          0.000
+                             0.25  0.000               0.011          0.000
+                             0.50  0.002               0.082          0.000
+                             0.75  0.002               0.261          0.004
+                             1.00  0.009               0.500          0.024
+                             1.25  0.024               0.724          0.099
+                             1.50  0.055               0.898          0.228
+                             2.00  0.143               1.107          0.500
+B     amrnb_4k75   axis      0.00  0.000               0.000          0.000
+                             0.25  0.000               0.048          0.000
+                             0.50  0.000               0.142          0.000
+                             0.75  0.000               0.293          0.000
+                             1.00  0.000               0.460          0.000
+                             1.25  0.002               0.605          0.013
+                             1.50  0.004               0.738          0.096
+                             2.00  0.028               0.979          0.373
+      g711u_loss10 axis      0.00  0.000               0.000          0.000
+                             0.25  0.000               0.042          0.000
+                             0.50  0.000               0.109          0.000
+                             0.75  0.000               0.210          0.000
+                             1.00  0.000               0.345          0.000
+                             1.25  0.002               0.496          0.002
+                             1.50  0.002               0.644          0.002
+                             2.00  0.006               0.908          0.033
+      opus_nb_8k   axis      0.00  0.000               0.000          0.000
+                             0.25  0.000               0.059          0.000
+                             0.50  0.000               0.141          0.000
+                             0.75  0.000               0.247          0.000
+                             1.00  0.000               0.384          0.000
+                             1.25  0.002               0.547          0.000
+                             1.50  0.002               0.727          0.002
+                             2.00  0.002               1.119          0.004
+SLS   amrnb_4k75   axis      0.00  0.000               0.000          0.000
+                             0.25  0.000               0.005          0.000
+                             0.50  0.002               0.139          0.009
+                             0.75  0.013               0.501          0.226
+                             1.00  0.049               0.763          0.568
+                             1.25  0.075               0.921          0.757
+                             1.50  0.111               1.018          0.849
+                             2.00  0.160               1.138          0.943
+      g711u_loss10 axis      0.00  0.000               0.000          0.000
+                             0.25  0.000               0.004          0.000
+                             0.50  0.002               0.078          0.002
+                             0.75  0.006               0.359          0.068
+                             1.00  0.026               0.671          0.322
+                             1.25  0.044               0.894          0.550
+                             1.50  0.072               1.040          0.724
+                             2.00  0.136               1.221          0.831
+      opus_nb_8k   axis      0.00  0.000               0.000          0.000
+                             0.25  0.000               0.004          0.000
+                             0.50  0.002               0.042          0.000
+                             0.75  0.009               0.201          0.022
+                             1.00  0.017               0.439          0.096
+                             1.25  0.040               0.677          0.169
+                             1.50  0.053               0.901          0.276
+                             2.00  0.085               1.268          0.450
+SLSm  amrnb_4k75   axis      0.00  0.000               0.000          0.000
+                             0.25  0.000               0.144          0.000
+                             0.50  0.002               0.448          0.009
+                             0.75  0.013               0.728          0.226
+                             1.00  0.049               0.879          0.568
+                             1.25  0.075               0.958          0.757
+                             1.50  0.111               1.004          0.849
+                             2.00  0.160               1.060          0.943
+      g711u_loss10 axis      0.00  0.000               0.000          0.000
+                             0.25  0.000               0.117          0.000
+                             0.50  0.002               0.354          0.002
+                             0.75  0.006               0.620          0.068
+                             1.00  0.026               0.814          0.322
+                             1.25  0.044               0.931          0.550
+                             1.50  0.072               1.003          0.724
+                             2.00  0.136               1.085          0.831
+      opus_nb_8k   axis      0.00  0.000               0.000          0.000
+                             0.25  0.000               0.082          0.000
+                             0.50  0.002               0.227          0.000
+                             0.75  0.009               0.412          0.022
+                             1.00  0.017               0.589          0.096
+                             1.25  0.040               0.737          0.169
+                             1.50  0.053               0.860          0.276
+                             2.00  0.085               1.042          0.450
