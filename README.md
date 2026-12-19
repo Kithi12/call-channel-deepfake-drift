@@ -6,7 +6,7 @@ Code, notebooks and per-utterance results for:
 
 > K. K. Kaluarachchi, A. Aponso, and M. Edirisooriya, "Low-Bitrate Coding Pushes Genuine Speech Toward Spoof in XLS-R-Based Deepfake Detectors: A Layer-Wise Analysis," submitted to *IEEE Access*, 2026.
 
-This release (v1.4.1) matches the manuscript submitted to IEEE Access in December 2026; it adds the frozen XLS-R control (Section VI-D) to v1.3.1. No audio is redistributed: not from ASVspoof, RTCFake or ElevenLabs/Respeecher, and not our WhatsApp or SIM-call re-recordings.
+This release (v1.4.2) matches the manuscript submitted to IEEE Access in December 2026; it adds the frozen XLS-R control (Section VI-C) and the Section V-B controls (equal-norm random directions, development-attack axis, frame-level patching) to v1.3.1.
 Version DOI of the latest release: [10.5281/zenodo.25322478](https://doi.org/10.5281/zenodo.25322478)
 
 **DOIs.** `10.5281/zenodo.24440109` is the *concept* DOI: it always resolves to the newest release (the badge above). Each release also has its own *version* DOI, shown on its Zenodo page. The paper cites the version DOI of the release that matches it.
@@ -64,6 +64,7 @@ tools/thunder/      scripts used to run notebooks on a rented GPU (Thunder Compu
 | Fig. 2, Sec. V-A, V-C (layer geometry, probes; plot: `python week2/plot_fig2.py week2/inside_geometry.csv fig2.pdf`) | `week2/inside_geometry.csv`, `week2/inside_probes.csv`, `week04/geometry_all_stages.csv`; speaker-resampled intervals: `week10/geometry_speaker_intervals.csv` |
 | Fig. 3 (noise vs coding by layer) | `week5/heldout_stages.csv` (columns `proj_L0`...`proj_L23`), `week04/geometry_all_stages.csv` |
 | Table 5, Sec. V-B (per-utterance intervention with controls) | `week10/intervention_results_v2.csv`; per utterance: `week10/intervention_scores_v2_<A,B,SLS,SLSm>_L17_<stage>.csv` (SLSm = XLSR-SLS on the logit margin); sample and protocol: `week10/intervention_sample.csv`, `week10/protocol10.json`; earlier run: `week10/intervention_results.csv`; earlier transplant: `week5/transplant_by_layer.csv`, `week04/axis_split.csv` |
+| Sec. V-B (equal-norm random control, development-attack axis, frame-level patching) | `week10/intervention_results_v3.csv`, `week10/intervention_summary_v3.csv`, `week10/intervention_results_v4_frames.csv`, `week10/w10c_scores_*.npz`, `week10/w10d_scores_*.npz`, `week10/devaxis_*.npy`, `week10/week10e_summary.txt` |
 | Sec. V-D (nearest attacks) | `week5/nearest_attack.csv` |
 | Table 6 (corrections by layer) | `week2/test_time_fix.csv`, `week3/layer_sweep.csv` |
 | Fig. 4 (layer sweep, chosen layer) | `week3/layer_sweep.csv`, `week3/chosen_layers.json`; other splits: `week5/multi_split_layer_choice.csv` |
@@ -78,8 +79,8 @@ tools/thunder/      scripts used to run notebooks on a rented GPU (Thunder Compu
 | Sec. V-H (crop boundaries) | `week8/cropshift_scores.csv`, `week8/cropshift_summary.csv`, `week8/cropshift_summary.txt` |
 | Sec. VI-A, Fig. 6 (drift ranks damage) | `week04/predictor_table.csv`, `week04/predictor_correlations.csv` |
 | Table 11, Sec. VI-B (held-out channels, predictor baselines) | `week5/heldout_stages.csv`; baselines: `week10/analysis/predictor_results.csv`, `week10/analysis/predictor_fits.csv` (`python week10/analysis/predictor_baselines.py`) |
-| Sec. VI-C (across corpora) | `week7/rtcfake_margin_aware_prediction.csv`, `week8/realcall_margin_prediction.csv` |
-| Sec. VI-D (HuBERT and WavLM) | `week9/week9_summary_L17.txt`, `week9/axis_split_L17.csv`, `week9/behaviour_22_stages.csv`, `week9/geometry_22_stages.csv`, `week9/drift_ranks_damage.csv`, `week9/heads.json`, `week9/head_HUB.pt`, `week9/head_WLM.pt`, `week9/week9_layers.png`; layer 9: `week9/axis_split_L9.csv`, `week9/week9_summary_L9.txt` |
+| Sec. VI-B (across corpora) | `week7/rtcfake_margin_aware_prediction.csv`, `week8/realcall_margin_prediction.csv` |
+| Sec. VI-C (frozen HuBERT, WavLM and XLS-R) | `week9_xlsr/` (frozen XLS-R); `week9/week9_summary_L17.txt`, `week9/axis_split_L17.csv`, `week9/behaviour_22_stages.csv`, `week9/geometry_22_stages.csv`, `week9/drift_ranks_damage.csv`, `week9/heads.json`, `week9/head_HUB.pt`, `week9/head_WLM.pt`, `week9/week9_layers.png`; layer 9: `week9/axis_split_L9.csv`, `week9/week9_summary_L9.txt` |
 
 Scores are each detector's bona fide logit (higher = more genuine). Rates use each detector's clean development EER threshold. The CSV column `actDCF_asv5` is the ASVspoof 5 detection cost at that threshold (DCF<sub>thr</sub> in the paper), not the official Bayes-threshold actDCF.
 
@@ -98,9 +99,12 @@ Scores are each detector's bona fide logit (higher = more genuine). Rates use ea
 | `week8_cropshift_sim_kaggle.ipynb` | Colab, T4 | `week8/` (`sim_*`, `cropshift_*`) |
 | `week9_backbones_kaggle.ipynb` | Kaggle, GPU | `week9/` |
 | `week9_layer9_rerun.ipynb` (reuses the saved heads) | Thunder Compute, RTX A6000 | `week9/axis_split_L9.csv` |
-| `week9_xlsr_frozen.ipynb` (frozen XLS-R control, Section VI-D) | Thunder Compute, RTX A6000 | `week9_xlsr/` |
+| `week9_xlsr_frozen.ipynb` (frozen XLS-R control, Section VI-C) | Thunder Compute, RTX A6000 | `week9_xlsr/` |
 | `week10_verification_kaggle.ipynb` (`week10_verification_colab.ipynb` on Colab) | Thunder Compute, L40 | `week10/` |
 | `week10b_removal_controls_colab.ipynb` (removal controls, XLSR-SLS logit margin; Table 5) | Colab, T4 | `week10/*_v2*` |
+| `week10c_controls_colab.ipynb` (equal-norm random control, development-attack axis; Section V-B) | Colab, T4 | `week10/*_v3*`, `week10/w10c_scores_*`, `week10/devaxis_*` |
+| `week10d_frames_colab.ipynb` (frame-level patching, norm-matched orthogonal control; Section V-B) | Colab, T4 | `week10/*_v4_frames*`, `week10/w10d_scores_*` |
+| `week10e_finish_kaggle.ipynb` (finishes week 10c for checkpoint B under G.711 with loss and Opus, and XLSR-SLS) | Kaggle, T4 | `week10/*_v3*`, `week10/w10c_scores_*`, `week10/week10e_summary.txt` |
 
 Each notebook skips steps whose outputs already exist. Where a notebook expects data from Google Drive, the link is replaced by `<YOUR_GOOGLE_DRIVE_LINK>` or left blank: put your own copy of the data there, or attach it as a Kaggle Dataset. To run a notebook on a rented GPU with the same `/kaggle/...` paths, see `tools/thunder/` (`bash thunder_setup.sh "<DRIVE_FOLDER_LINK>"`, then `bash thunder_run.sh <notebook>`).
 
@@ -124,8 +128,9 @@ Each notebook skips steps whose outputs already exist. Where a notebook expects 
 
 Notes: G.711 frame loss is seeded per utterance. Outside week 7, Opus packet loss uses `opusdec --packet-loss`, which draws losses from an unseeded generator, so every file gets the same loss pattern at a given rate; week 7 uses one libopus encoder/decoder with five seeded patterns per rate. Encoders through ffmpeg 7.0.2: libopencore-amrnb (AMR-NB), libvo-amrwbenc (AMR-WB), libopus (Opus), libgsm (GSM full rate). The software versions of the verification run are in `week10/environment.json`.
 
-## Version 
+## Version History
 
+- **v1.4.2** (December 2026): equal-norm random control, development-attack axis and frame-level patching for checkpoints A, B and XLSR-SLS (`week10/*_v3*`, `week10/*_v4_frames*`, Section V-B); README section numbers updated to the final manuscript.
 - **v1.4.1** (December 2026): per-utterance removal controls and XLSR-SLS on the logit margin (`week10/*_v2*`, Table 5).
 - **v1.4.0** (December 2026): frozen, pretrained XLS-R 300M with the same head and training clips as HuBERT and WavLM (`week9_xlsr/`, Section VI-D); call log carrier fields completed.
 - **v1.3.1** (December 2026): layer-9 rerun of the HuBERT/WavLM intervention (`week9/axis_split_L9.csv`, notebook `week9_layer9_rerun.ipynb`; the three Opus packet-loss stages did not run there, so its 22-stage tables are not used), plotting script for Fig. 2, corrected dates of no-call recordings 1–3 in `week8/call_log.csv`, citation metadata fixed.
