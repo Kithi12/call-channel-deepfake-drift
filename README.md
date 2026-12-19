@@ -7,7 +7,7 @@ Code, notebooks and per-utterance results for:
 > K. K. Kaluarachchi, A. Aponso, and M. Edirisooriya, "Low-Bitrate Coding Pushes Genuine Speech Toward Spoof in XLS-R-Based Deepfake Detectors: A Layer-Wise Analysis," submitted to *IEEE Access*, 2026.
 
 This release (v1.4.2) matches the manuscript submitted to IEEE Access in December 2026; it adds the frozen XLS-R control (Section VI-C) and the Section V-B controls (equal-norm random directions, development-attack axis, frame-level patching) to v1.3.1.
-Version DOI of the latest release: [10.5281/zenodo.25322478](https://doi.org/10.5281/zenodo.25322478)
+Version DOI of the latest release: [10.5281/zenodo.25408290](https://doi.org/10.5281/zenodo.25408290)
 
 **DOIs.** `10.5281/zenodo.24440109` is the *concept* DOI: it always resolves to the newest release (the badge above). Each release also has its own *version* DOI, shown on its Zenodo page. The paper cites the version DOI of the release that matches it.
 
