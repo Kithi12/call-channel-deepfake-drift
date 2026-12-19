@@ -7,7 +7,7 @@ Code, notebooks and per-utterance results for:
 > K. K. Kaluarachchi, A. Aponso, and M. Edirisooriya, "Low-Bitrate Coding Pushes Genuine Speech Toward Spoof in XLS-R-Based Deepfake Detectors: A Layer-Wise Analysis," submitted to *IEEE Access*, 2026.
 
 This release (v1.5.0) matches the manuscript submitted to IEEE Access in December 2026; it adds the layer-17 interventions on real calls and RTCFake (Table 11), the dose-response test (Section V-B) and the codec-augmented fine-tuning of checkpoint A with a no-codec control (Section VI-D, Table 13) to v1.4.2.
-Version DOI of the latest release: [10.5281/zenodo.25408290](https://doi.org/10.5281/zenodo.25408290)
+Version DOI of the latest release: [10.5281/zenodo.25426039](https://doi.org/10.5281/zenodo.25426039)
 
 **DOIs.** `10.5281/zenodo.24440109` is the *concept* DOI: it always resolves to the newest release (the badge above). Each release also has its own *version* DOI, shown on its Zenodo page. The paper cites the version DOI of the release that matches it.
 
