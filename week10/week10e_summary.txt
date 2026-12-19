@@ -1,0 +1,201 @@
+W10-4c (week10e_finish_kaggle.ipynb, Kaggle T4, 18-19 Dec 2026): checkpoint B under G.711 with 10% loss and Opus, and XLSR-SLS (SLS = log-probability score, SLSm = logit margin) under the three core stages.
+Rows for checkpoint A (all stages) and B under AMR-NB 4.75 come from week10c_controls_colab.ipynb (week10/intervention_results_v3.csv).
+Per-utterance score files for the rows below will be added in a later release.
+
+W10-4c SUMMARY (means over 20 random draws):
+   model         stage                     family     eer  eer_min  eer_max  real_rejected  fakes_accepted  reproduced  recovered   n
+0      B  g711u_loss10     add_orthogonal_devaxis  0.0025   0.0025   0.0025         0.0000          0.0821      0.0294        NaN   1
+1      B  g711u_loss10              add_projected  0.0025   0.0025   0.0025         0.0025          0.0051      0.3562        NaN   1
+2      B  g711u_loss10      add_projected_devaxis  0.0025   0.0025   0.0025         0.0025          0.0026      0.4586        NaN   1
+3      B  g711u_loss10       add_random_equalnorm  0.0025   0.0025   0.0025         0.0020          0.0365      0.0145        NaN  20
+4      B  g711u_loss10                       call  0.0101   0.0101   0.0101         0.0500          0.0000         NaN        NaN   1
+5      B  g711u_loss10                      clean  0.0025   0.0025   0.0025         0.0025          0.0308         NaN        NaN   1
+6      B  g711u_loss10  remove_orthogonal_devaxis  0.0127   0.0127   0.0127         0.0500          0.0000         NaN     0.0598   1
+7      B  g711u_loss10           remove_projected  0.0025   0.0025   0.0025         0.0000          0.0077         NaN     0.5794   1
+8      B  g711u_loss10   remove_projected_devaxis  0.0025   0.0025   0.0025         0.0000          0.0231         NaN     0.6959   1
+9      B  g711u_loss10    remove_random_equalnorm  0.0114   0.0101   0.0152         0.0514          0.0000         NaN    -0.0035  20
+10     B    opus_nb_8k     add_orthogonal_devaxis  0.0025   0.0025   0.0025         0.0000          0.0436      0.0909        NaN   1
+11     B    opus_nb_8k              add_projected  0.0025   0.0025   0.0025         0.0025          0.0051      0.3842        NaN   1
+12     B    opus_nb_8k      add_projected_devaxis  0.0025   0.0025   0.0025         0.0025          0.0051      0.4857        NaN   1
+13     B    opus_nb_8k       add_random_equalnorm  0.0025   0.0025   0.0025         0.0021          0.0349      0.0176        NaN  20
+14     B    opus_nb_8k                       call  0.0025   0.0025   0.0025         0.0025          0.0000         NaN        NaN   1
+15     B    opus_nb_8k                      clean  0.0025   0.0025   0.0025         0.0025          0.0308         NaN        NaN   1
+16     B    opus_nb_8k  remove_orthogonal_devaxis  0.0025   0.0025   0.0025         0.0025          0.0000         NaN     0.1937   1
+17     B    opus_nb_8k           remove_projected  0.0025   0.0025   0.0025         0.0025          0.0077         NaN     0.7278   1
+18     B    opus_nb_8k   remove_projected_devaxis  0.0025   0.0025   0.0025         0.0025          0.0103         NaN     0.8165   1
+19     B    opus_nb_8k    remove_random_equalnorm  0.0027   0.0025   0.0051         0.0039          0.0000         NaN    -0.0289  20
+20   SLS    amrnb_4k75     add_orthogonal_devaxis  0.0025   0.0025   0.0025         0.0000          0.0462     -0.0003        NaN   1
+21   SLS    amrnb_4k75              add_projected  0.0456   0.0456   0.0456         0.6350          0.0000      0.7807        NaN   1
+22   SLS    amrnb_4k75      add_projected_devaxis  0.0354   0.0354   0.0354         0.5850          0.0000      0.7579        NaN   1
+23   SLS    amrnb_4k75       add_random_equalnorm  0.0025   0.0025   0.0025         0.0000          0.0456      0.0001        NaN  20
+24   SLS    amrnb_4k75                       call  0.1177   0.1177   0.1177         0.8575          0.0026         NaN        NaN   1
+25   SLS    amrnb_4k75                      clean  0.0025   0.0025   0.0025         0.0000          0.0385         NaN        NaN   1
+26   SLS    amrnb_4k75  remove_orthogonal_devaxis  0.1127   0.1127   0.1127         0.8225          0.0026         NaN     0.0202   1
+27   SLS    amrnb_4k75           remove_projected  0.0051   0.0051   0.0051         0.0000          0.0179         NaN     0.9086   1
+28   SLS    amrnb_4k75   remove_projected_devaxis  0.0051   0.0051   0.0051         0.0000          0.0179         NaN     0.8965   1
+29   SLS    amrnb_4k75    remove_random_equalnorm  0.1170   0.1076   0.1279         0.8307          0.0037         NaN     0.0321  20
+30   SLS  g711u_loss10     add_orthogonal_devaxis  0.0025   0.0025   0.0025         0.0000          0.0513     -0.0007        NaN   1
+31   SLS  g711u_loss10              add_projected  0.0329   0.0329   0.0329         0.3500          0.0026      0.6796        NaN   1
+32   SLS  g711u_loss10      add_projected_devaxis  0.0253   0.0253   0.0253         0.3250          0.0051      0.6653        NaN   1
+33   SLS  g711u_loss10       add_random_equalnorm  0.0025   0.0025   0.0025         0.0000          0.0436      0.0001        NaN  20
+34   SLS  g711u_loss10                       call  0.0671   0.0671   0.0671         0.6625          0.0026         NaN        NaN   1
+35   SLS  g711u_loss10                      clean  0.0025   0.0025   0.0025         0.0000          0.0385         NaN        NaN   1
+36   SLS  g711u_loss10  remove_orthogonal_devaxis  0.0696   0.0696   0.0696         0.6125          0.0026         NaN     0.0270   1
+37   SLS  g711u_loss10           remove_projected  0.0051   0.0051   0.0051         0.0000          0.0205         NaN     0.9491   1
+38   SLS  g711u_loss10   remove_projected_devaxis  0.0051   0.0051   0.0051         0.0000          0.0154         NaN     0.9375   1
+39   SLS  g711u_loss10    remove_random_equalnorm  0.0719   0.0646   0.0772         0.6116          0.0056         NaN     0.0282  20
+40   SLS    opus_nb_8k     add_orthogonal_devaxis  0.0025   0.0025   0.0025         0.0000          0.0436      0.0000        NaN   1
+41   SLS    opus_nb_8k              add_projected  0.0152   0.0152   0.0152         0.1000          0.0000      0.4589        NaN   1
+42   SLS    opus_nb_8k      add_projected_devaxis  0.0152   0.0152   0.0152         0.0875          0.0000      0.4415        NaN   1
+43   SLS    opus_nb_8k       add_random_equalnorm  0.0025   0.0025   0.0025         0.0000          0.0405      0.0001        NaN  20
+44   SLS    opus_nb_8k                       call  0.0405   0.0405   0.0405         0.2375          0.0000         NaN        NaN   1
+45   SLS    opus_nb_8k                      clean  0.0025   0.0025   0.0025         0.0000          0.0385         NaN        NaN   1
+46   SLS    opus_nb_8k  remove_orthogonal_devaxis  0.0430   0.0430   0.0430         0.1900          0.0000         NaN     0.1870   1
+47   SLS    opus_nb_8k           remove_projected  0.0025   0.0025   0.0025         0.0000          0.0128         NaN     0.9434   1
+48   SLS    opus_nb_8k   remove_projected_devaxis  0.0025   0.0025   0.0025         0.0000          0.0128         NaN     0.9353   1
+49   SLS    opus_nb_8k    remove_random_equalnorm  0.0415   0.0380   0.0456         0.2279          0.0006         NaN     0.0192  20
+50  SLSm    amrnb_4k75     add_orthogonal_devaxis  0.0025   0.0025   0.0025         0.0000          0.0462      0.0681        NaN   1
+51  SLSm    amrnb_4k75              add_projected  0.0456   0.0456   0.0456         0.6350          0.0000      0.8850        NaN   1
+52  SLSm    amrnb_4k75      add_projected_devaxis  0.0354   0.0354   0.0354         0.5850          0.0000      0.8761        NaN   1
+53  SLSm    amrnb_4k75       add_random_equalnorm  0.0025   0.0025   0.0025         0.0000          0.0456      0.0495        NaN  20
+54  SLSm    amrnb_4k75                       call  0.1177   0.1177   0.1177         0.8575          0.0026         NaN        NaN   1
+55  SLSm    amrnb_4k75                      clean  0.0025   0.0025   0.0025         0.0000          0.0385         NaN        NaN   1
+56  SLSm    amrnb_4k75  remove_orthogonal_devaxis  0.1127   0.1127   0.1127         0.8225          0.0026         NaN     0.0108   1
+57  SLSm    amrnb_4k75           remove_projected  0.0051   0.0051   0.0051         0.0000          0.0179         NaN     0.4612   1
+58  SLSm    amrnb_4k75   remove_projected_devaxis  0.0051   0.0051   0.0051         0.0000          0.0179         NaN     0.4521   1
+59  SLSm    amrnb_4k75    remove_random_equalnorm  0.1170   0.1076   0.1279         0.8307          0.0037         NaN     0.0138  20
+60  SLSm  g711u_loss10     add_orthogonal_devaxis  0.0025   0.0025   0.0025         0.0000          0.0513      0.0434        NaN   1
+61  SLSm  g711u_loss10              add_projected  0.0329   0.0329   0.0329         0.3500          0.0026      0.8242        NaN   1
+62  SLSm  g711u_loss10      add_projected_devaxis  0.0253   0.0253   0.0253         0.3250          0.0051      0.8211        NaN   1
+63  SLSm  g711u_loss10       add_random_equalnorm  0.0025   0.0025   0.0025         0.0000          0.0436      0.0367        NaN  20
+64  SLSm  g711u_loss10                       call  0.0671   0.0671   0.0671         0.6625          0.0026         NaN        NaN   1
+65  SLSm  g711u_loss10                      clean  0.0025   0.0025   0.0025         0.0000          0.0385         NaN        NaN   1
+66  SLSm  g711u_loss10  remove_orthogonal_devaxis  0.0696   0.0696   0.0696         0.6125          0.0026         NaN     0.0178   1
+67  SLSm  g711u_loss10           remove_projected  0.0051   0.0051   0.0051         0.0000          0.0205         NaN     0.5130   1
+68  SLSm  g711u_loss10   remove_projected_devaxis  0.0051   0.0051   0.0051         0.0000          0.0154         NaN     0.4995   1
+69  SLSm  g711u_loss10    remove_random_equalnorm  0.0719   0.0646   0.0772         0.6116          0.0056         NaN     0.0109  20
+70  SLSm    opus_nb_8k     add_orthogonal_devaxis  0.0025   0.0025   0.0025         0.0000          0.0436      0.0948        NaN   1
+71  SLSm    opus_nb_8k              add_projected  0.0152   0.0152   0.0152         0.1000          0.0000      0.5842        NaN   1
+72  SLSm    opus_nb_8k      add_projected_devaxis  0.0152   0.0152   0.0152         0.0875          0.0000      0.5804        NaN   1
+73  SLSm    opus_nb_8k       add_random_equalnorm  0.0025   0.0025   0.0025         0.0000          0.0405      0.0231        NaN  20
+74  SLSm    opus_nb_8k                       call  0.0405   0.0405   0.0405         0.2375          0.0000         NaN        NaN   1
+75  SLSm    opus_nb_8k                      clean  0.0025   0.0025   0.0025         0.0000          0.0385         NaN        NaN   1
+76  SLSm    opus_nb_8k  remove_orthogonal_devaxis  0.0430   0.0430   0.0430         0.1900          0.0000         NaN     0.1385   1
+77  SLSm    opus_nb_8k           remove_projected  0.0025   0.0025   0.0025         0.0000          0.0128         NaN     0.5237   1
+78  SLSm    opus_nb_8k   remove_projected_devaxis  0.0025   0.0025   0.0025         0.0000          0.0128         NaN     0.5195   1
+79  SLSm    opus_nb_8k    remove_random_equalnorm  0.0415   0.0380   0.0456         0.2279          0.0006         NaN     0.0048  20
+WEEK 10d SUMMARY: frame-level patching, norm-matched orthogonal control, equal-norm random control, development-attack axis
+{
+ "written": "2026-12-18T20:40:21.555946Z",
+ "status": "exploratory re-analysis of the original 1,988 utterances (W10-3); held-out check on fresh utterances of the 34 test-half speakers (W10-4), which are new utterances, not new speakers",
+ "primary_outcomes": [
+  "paired genuine-vs-spoof score change",
+  "layer-17 axis intervention"
+ ],
+ "stages": [
+  "amrnb_4k75",
+  "g711u_loss10",
+  "opus_nb_8k",
+  "g711u"
+ ],
+ "geometry_layers": [
+  3,
+  7,
+  11,
+  17,
+  23
+ ],
+ "intervention_layers": [
+  17
+ ],
+ "axis": "u(l) = clean spoof mean - clean genuine mean on the fit half of the 1,988 utterances (speaker_split seed 1234)",
+ "intervention_sample": "400 genuine + 30 spoofed per attack from the week-7 fresh set, seed 2028",
+ "variants_added_to_clean": [
+  "zero",
+  "own drift d_i",
+  "own projected drift (d_i.u)u",
+  "own orthogonal remainder",
+  "random direction orthogonal to u, norm of the projected drift",
+  "projected drift shuffled within class",
+  "class-mixed mean drift v (the paper correction vector)"
+ ],
+ "variants_removed_from_call": [
+  "own projected drift",
+  "own drift",
+  "class-mixed mean drift v"
+ ],
+ "intervals": "95% percentile intervals, speakers resampled with all their utterances and channel copies (1,000 draws)",
+ "note": "per-utterance variants need the clean copy and are diagnostics, not deployable corrections"
+}
+
+ENVIRONMENT:
+{
+ "platform": "Colab",
+ "python": "3.13.16",
+ "torch": "2.11.0+cu130",
+ "cuda": "13.0",
+ "transformers": "5.20.2",
+ "numpy": "2.1.3",
+ "gpu": "Tesla T4",
+ "ffmpeg": "ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers",
+ "opusenc": "opusenc opus-tools 0.2 (using libopus 1.4)"
+}
+
+PROVENANCE:
+{
+ "commits": {
+  "SSL_Anti-spoofing": "4acaa61dcef5f7610f43aa4d0b29c4559b970cd2",
+  "aasist": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1"
+ },
+ "checkpoints": {
+  "A": {
+   "file": "Best_LA_model_for_DF.pth",
+   "sha256": "1cf904f1d84c867c278cd42161df5367939d61cc28bfefd239bc995af59c2804",
+   "bytes": 1271642081
+  },
+  "B": {
+   "file": "LA_model.pth",
+   "sha256": "bd6f36097259fe54e7004eb983651e5304d807be81156dbd04faccb70d91e10c",
+   "bytes": 1271633441
+  },
+  "SLS": {
+   "file": "MMpaper_model.pth",
+   "sha256": "0d315184aa8e6f017ea72c4d2458c11bae8f07fd743fe860a3aa932e36135fa6",
+   "bytes": 1363354095
+  }
+ },
+ "pilot_lib_sha256": "2550494589bb8b087ef539e5e0e257fdbf3ff95de0f541b9dd56f15e80c6ae34",
+ "subset_sha256": "fa7337731ced0638e0bff30cf8a869bf0a6ee531150a3dea197500854b5dd66c",
+ "split": {
+  "fit": {
+   "speakers": 33,
+   "genuine": 544,
+   "spoofed": 519,
+   "speakers_with_genuine": 33,
+   "speakers_with_spoof": 23
+  },
+  "test": {
+   "speakers": 34,
+   "genuine": 456,
+   "spoofed": 469,
+   "speakers_with_genuine": 34,
+   "speakers_with_spoof": 25
+  }
+ },
+ "eval_protocol_speakers_total": 67,
+ "eval_protocol_genuine_speakers": 67,
+ "checks": {
+  "fit_test_speakers_disjoint": true,
+  "subset_utterances_unique": true,
+  "eval_ids_are_LA_E": true,
+  "dev_ids_are_LA_D": true,
+  "dev_eval_speakers_disjoint": true,
+  "protocol_found_for_all_subset_utts": true,
+  "labels_match_protocol": 1.0,
+  "speakers_match_protocol": 1.0,
+  "attacks_match_protocol": 1.0,
+  "fresh_disjoint_from_subset": true,
+  "fresh_speakers_in_test_half_only": true
+ },
+ "fresh_manifest_sha256_of_utt_list": "bf0aa43471e15ffe5f973f22b0dfae32525d0e645aa0bf103d300e1021a278a6"
+}
