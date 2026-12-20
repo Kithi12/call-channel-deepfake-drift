@@ -1,0 +1,426 @@
+WEEK 13: codec-augmented fine-tuning repeated (weights kept), all 22 stages, held-out channels, real calls, multi-layer intervention
+{
+ "written": "before any week-13 training or result (week 13 repeats the week-12 training, whose weights were not kept, and adds evaluations)",
+ "question": "Does codec-augmented fine-tuning remove the on-axis drift of genuine speech, or only keep scores above the threshold?",
+ "start": "checkpoint A (Best_LA_model_for_DF.pth), all weights trainable",
+ "runs": {
+  "codec": "each training clip replaced by its coded copy with probability 0.5; codec drawn once per clip (seed 2029) from ['amrnb_4k75', 'amrnb_7k4', 'amrnb_12k2', 'opus_nb_8k', 'g711u_loss10']",
+  "control": "identical, never coded (separates codec exposure from extra training)"
+ },
+ "common": {
+  "data": "ASVspoof 2019 LA train, 25,380 clips",
+  "rawboost": "Tak et al. setting 3 (SSI additive noise), applied after coding",
+  "crop": "first 64,600 samples, short clips tiled (Tak et al.)",
+  "optimiser": "Adam, lr 1e-06, weight decay 1e-4",
+  "loss": "cross-entropy weighted 0.1 spoof / 0.9 bona fide",
+  "batch": 14,
+  "epochs": 4,
+  "selection": "none: the final epoch of each run is evaluated (fixed in advance)",
+  "seed": 1234,
+  "dropout": "off, as in the released configuration we load (dropout, layer drop and SpecAugment 0)"
+ },
+ "evaluation": {
+  "thresholds": "each model its own clean-dev EER threshold on the 1,000 dev utterances",
+  "stages": "all 22 call stages on the 1,988 utterances (the run stops if any is missing); seen codecs = the training pool, the rest unseen",
+  "heldout": "the 12 held-out channels of Section VI-B",
+  "real_calls": "WhatsApp, SIM 2G, SIM 4G (no-call reference) and RTCFake (offline reference): behaviour at each model own threshold, layer-17 drift along its own axis, axis component added and removed",
+  "multilayer": "frozen A, B and XLSR-SLS (bona fide output and logit margin): per-utterance axis component, norm-matched orthogonal part and within-class shuffled axis component at layers 11, 17, 21 and 23, test half, core stages",
+  "geometry": "drift along each model's own clean class-mean axis (fit half) at layers [3, 7, 11, 17, 21, 23]",
+  "intervention": "layer 17, test half, stages ['amrnb_4k75', 'g711u_loss10', 'opus_nb_8k']: axis component and norm-matched orthogonal part, added to clean and removed from call",
+  "confirmatory": "the 2,995 fresh utterances of Table 9 under the three core stages"
+ },
+ "checkpoint_A_sha256": "1cf904f1d84c867c278cd42161df5367939d61cc28bfefd239bc995af59c2804",
+ "train_protocol_sha256": "65a289e4009400b42bb4f1e47ac60938d93f7f595452d1f220d35defc3de8ab8"
+}
+
+ENVIRONMENT:
+{
+ "python": "3.12.13",
+ "torch": "2.12.1+cu130",
+ "gpu": "NVIDIA RTX A6000",
+ "commits": {
+  "SSL_Anti-spoofing": "4acaa61dcef5f7610f43aa4d0b29c4559b970cd2",
+  "aasist": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1"
+ },
+ "opusenc": "opusenc opus-tools 0.2 (using libopus 1.3.1)"
+}
+
+TRAINING LOG:
+    run  epoch  train_loss  dev_clean_eer  dev_amrnb475_eer  minutes
+  codec      1      0.0827          0.002            0.0080  18.5238
+  codec      2      0.0264          0.002            0.0080  18.8597
+  codec      3      0.0165          0.000            0.0100  19.1618
+  codec      4      0.0117          0.000            0.0100  18.9860
+control      1      0.0048          0.000            0.3257  16.7303
+control      2      0.0033          0.000            0.3016  14.4523
+control      3      0.0053          0.000            0.2756  14.4989
+control      4      0.0025          0.000            0.3036  14.5694
+
+CLEAN DEV THRESHOLDS:
+{"A": -3.438, "control": -3.876, "codec": -3.022}
+
+BEHAVIOUR, ALL 22 STAGES (EER / real rejected / fakes accepted):
+                                           eer                fakes_accepted                real_rejected               
+model                                        A  codec control              A  codec control             A  codec control
+seen_in_training stage                                                                                                  
+False            amrnb_5k9               0.171  0.006   0.287          0.001  0.060   0.000         0.635  0.000   0.871
+                 amrwb_12k65             0.030  0.002   0.075          0.000  0.018   0.000         0.113  0.000   0.268
+                 amrwb_23k85             0.005  0.002   0.018          0.006  0.038   0.002         0.005  0.000   0.026
+                 bandpass_300_3400       0.029  0.004   0.037          0.037  0.179   0.038         0.014  0.000   0.036
+                 chain_bp_amr12k2_loss5  0.161  0.013   0.293          0.003  0.094   0.000         0.630  0.000   0.804
+                 clean                   0.000  0.002   0.002          0.049  0.072   0.044         0.000  0.000   0.000
+                 g711u                   0.002  0.003   0.006          0.040  0.110   0.024         0.000  0.000   0.002
+                 g711u_burst10           0.050  0.004   0.136          0.009  0.061   0.005         0.195  0.000   0.522
+                 g711u_burst5            0.034  0.004   0.080          0.020  0.076   0.010         0.051  0.000   0.221
+                 gsm_fr                  0.044  0.004   0.102          0.000  0.039   0.000         0.165  0.000   0.442
+                 nb_resample             0.002  0.002   0.006          0.041  0.113   0.028         0.000  0.000   0.001
+                 opus_nb_8k_plc10        0.242  0.023   0.359          0.000  0.015   0.000         0.806  0.044   0.927
+                 opus_nb_8k_plc20        0.306  0.046   0.446          0.000  0.010   0.000         0.949  0.172   0.991
+                 opus_nb_8k_plc5         0.134  0.017   0.258          0.000  0.026   0.000         0.565  0.009   0.771
+                 opus_wb_16k             0.003  0.002   0.008          0.005  0.043   0.009         0.001  0.000   0.008
+                 opus_wb_24k             0.003  0.002   0.006          0.027  0.060   0.021         0.000  0.000   0.001
+                 webrtc_amrnb_12k2       0.016  0.004   0.059          0.000  0.046   0.000         0.058  0.000   0.248
+                 webrtc_only             0.002  0.002   0.005          0.008  0.031   0.005         0.000  0.000   0.005
+True             amrnb_12k2              0.008  0.003   0.025          0.005  0.086   0.001         0.010  0.000   0.045
+                 amrnb_4k75              0.277  0.014   0.415          0.002  0.044   0.000         0.890  0.003   0.982
+                 amrnb_7k4               0.054  0.004   0.116          0.002  0.095   0.001         0.183  0.000   0.412
+                 g711u_loss10            0.102  0.003   0.246          0.001  0.044   0.000         0.592  0.001   0.870
+                 opus_nb_8k              0.059  0.007   0.142          0.000  0.024   0.000         0.260  0.002   0.504
+
+MEAN OVER SEEN / UNSEEN STAGES:
+           eer  real_rejected  genuine_shift     set
+model                                               
+A        0.100          0.387         -5.404    seen
+codec    0.006          0.001         -0.141    seen
+control  0.189          0.563         -6.859    seen
+A        0.073          0.246         -3.591  unseen
+codec    0.008          0.013         -0.445  unseen
+control  0.128          0.361         -4.637  unseen
+
+WORST STAGE PER MODEL (EER):
+  model            stage  seen_in_training   eer  real_rejected  fakes_accepted  genuine_mean  spoof_mean  genuine_shift  spoof_shift
+  codec opus_nb_8k_plc20             False 0.046          0.172            0.01         0.130      -3.837         -4.599       -0.231
+      A opus_nb_8k_plc20             False 0.306          0.949            0.00        -3.547      -3.643         -8.049       -0.055
+control opus_nb_8k_plc20             False 0.446          0.991            0.00        -4.118      -4.178         -9.692       -0.067
+
+GENUINE DRIFT ALONG OWN AXIS, share of clean gap, core stages:
+model                   A  codec  control
+stage        layer                       
+amrnb_4k75   3      0.004 -0.009   -0.016
+             7      0.671  0.233    0.649
+             11     0.721  0.238    0.691
+             17     0.854  0.237    0.855
+             21     1.068  0.303    1.038
+             23     1.030  0.232    1.008
+g711u_loss10 3      0.025  0.014    0.009
+             7      0.604  0.297    0.529
+             11     0.617  0.295    0.537
+             17     0.637  0.218    0.593
+             21     0.950  0.232    0.907
+             23     0.908  0.163    0.905
+opus_nb_8k   3      0.023  0.015    0.010
+             7      0.341  0.166    0.309
+             11     0.362  0.153    0.312
+             17     0.419  0.141    0.362
+             21     0.772  0.144    0.634
+             23     0.693  0.098    0.649
+
+COSINE WITH THE AXIS, genuine, core stages:
+model                   A  codec  control
+stage        layer                       
+amrnb_4k75   3      0.005 -0.012   -0.021
+             7      0.806  0.528    0.777
+             11     0.874  0.656    0.840
+             17     0.938  0.687    0.931
+             21     0.995  0.972    0.996
+             23     0.993  0.697    0.997
+g711u_loss10 3      0.044  0.026    0.016
+             7      0.816  0.699    0.782
+             11     0.896  0.804    0.860
+             17     0.941  0.772    0.928
+             21     0.993  0.973    0.993
+             23     0.988  0.614    0.995
+opus_nb_8k   3      0.038  0.025    0.017
+             7      0.769  0.537    0.727
+             11     0.848  0.636    0.795
+             17     0.896  0.635    0.874
+             21     0.987  0.955    0.988
+             23     0.955  0.529    0.988
+
+HELD-OUT CHANNELS:
+               eer                fakes_accepted                real_rejected                share17               
+model            A  codec control              A  codec control             A  codec control       A  codec control
+stage                                                                                                              
+amrnb_10k2   0.018  0.003   0.050          0.001  0.081   0.001         0.035  0.000   0.133   0.241  0.044   0.173
+amrnb_6k7    0.095  0.004   0.186          0.001  0.058   0.000         0.371  0.000   0.648   0.492  0.089   0.429
+lowpass_4k   0.002  0.002   0.006          0.038  0.100   0.021         0.000  0.000   0.002   0.034  0.005   0.024
+lowpass_5k   0.002  0.002   0.006          0.034  0.077   0.027         0.000  0.000   0.004   0.038  0.012   0.025
+lowpass_7k   0.002  0.002   0.005          0.049  0.068   0.028         0.000  0.000   0.002   0.019  0.012   0.012
+mp3_16k      0.024  0.004   0.069          0.007  0.053   0.002         0.053  0.000   0.205   0.285  0.123   0.234
+mp3_32k      0.010  0.002   0.016          0.024  0.066   0.015         0.004  0.001   0.016   0.110  0.056   0.077
+noise_snr10  0.004  0.008   0.002          0.059  0.095   0.085         0.003  0.000   0.000   0.060  0.048   0.029
+noise_snr20  0.001  0.009   0.001          0.074  0.099   0.078         0.000  0.000   0.000   0.013  0.029   0.008
+noise_snr30  0.000  0.005   0.001          0.070  0.086   0.077         0.000  0.000   0.000  -0.021 -0.003  -0.015
+opus_nb_12k  0.006  0.002   0.013          0.007  0.062   0.006         0.004  0.000   0.018   0.129  0.032   0.088
+opus_nb_6k   0.309  0.037   0.434          0.000  0.005   0.000         0.946  0.201   0.986   0.891  0.542   0.913
+
+REAL CALLS, behaviour:
+                      eer                fakes_accepted                real_rejected               
+model                   A  codec control              A  codec control             A  codec control
+set      variant                                                                                   
+rtcfake  call       0.286  0.257   0.330          0.252  0.498   0.171         0.324  0.054   0.461
+         reference  0.303  0.274   0.315          0.412  0.650   0.401         0.213  0.027   0.259
+sim2g    call       0.307  0.173   0.307          0.787  0.840   0.333         0.000  0.000   0.307
+         reference  0.120  0.080   0.133          0.080  0.253   0.027         0.227  0.053   0.280
+sim4g    call       0.240  0.147   0.240          0.760  0.933   0.400         0.013  0.000   0.147
+         reference  0.120  0.080   0.133          0.080  0.253   0.027         0.227  0.053   0.280
+whatsapp call       0.120  0.067   0.133          0.053  0.040   0.000         0.213  0.093   0.453
+         reference  0.120  0.080   0.133          0.080  0.253   0.027         0.227  0.053   0.280
+
+REAL CALLS, layer-17 genuine drift along own axis:
+            cos                 share               
+model         A  codec control      A  codec control
+set                                                 
+rtcfake   0.719  0.308   0.770  0.090  0.037   0.117
+sim2g     0.460  0.335   0.604  0.199  0.153   0.291
+sim4g     0.377  0.197   0.514  0.150  0.085   0.220
+whatsapp  0.512  0.424   0.576  0.177  0.164   0.212
+
+REAL CALLS, intervention shares:
+                                 real_rejected                  share               
+model                                        A  codec control       A  codec control
+set      variant                                                                    
+rtcfake  add_axis                        0.290  0.040   0.403   0.630  0.333   0.601
+         add_axis_shuffled               0.322  0.044   0.413   0.639  0.445   0.615
+         add_orth_normmatched            0.215  0.031   0.299   0.140  0.168   0.222
+         remove_axis                     0.198  0.031   0.286   0.606  0.339   0.359
+         remove_orth_normmatched         0.299  0.046   0.418   0.112  0.187   0.083
+sim2g    add_axis                        0.733  0.040   0.893 -55.343  1.798   2.593
+         add_axis_shuffled               0.613  0.107   0.800 -39.032  1.818   2.213
+         add_orth_normmatched            0.253  0.053   0.253   7.944  0.012  -0.107
+         remove_axis                     0.000  0.000   0.013 -65.536  1.500   3.578
+         remove_orth_normmatched         0.173  0.000   0.427   9.751 -0.043  -0.245
+sim4g    add_axis                        0.573  0.000   0.840  -4.775 -4.239   6.186
+         add_axis_shuffled               0.573  0.080   0.720  -2.682 -4.510   4.586
+         add_orth_normmatched            0.267  0.053   0.267   0.383  0.066  -0.094
+         remove_axis                     0.000  0.000   0.013  -5.316 -2.438   7.710
+         remove_orth_normmatched         0.040  0.000   0.200   0.896  0.142  -0.692
+whatsapp add_axis                        0.640  0.107   0.667   3.644  1.028   2.336
+         add_axis_shuffled               0.600  0.133   0.653   2.738  1.039   2.091
+         add_orth_normmatched            0.253  0.053   0.307  -0.284  0.078   0.427
+         remove_axis                     0.013  0.013   0.093   4.199  0.934   2.329
+         remove_orth_normmatched         0.267  0.080   0.427  -0.001  0.126   0.079
+
+LAYER-17 INTERVENTION, 1,988-utterance test half:
+                                        eer                real_rejected                 share               
+model                                     A  codec control             A  codec control      A  codec control
+stage        variant                                                                                         
+amrnb_4k75   add_axis                 0.040  0.002   0.194         0.320  0.000   0.772  0.878 -0.092   0.954
+             add_axis_shuffled        0.094  0.009   0.252         0.349  0.000   0.781  0.866 -0.129   0.941
+             add_orth_normmatched     0.000  0.000   0.000         0.000  0.000   0.000  0.010  0.039   0.013
+             add_own_drift            0.017  0.002   0.179         0.171  0.000   0.820  0.863  0.064   0.969
+             clean                    0.000  0.000   0.000         0.000  0.000   0.000    NaN    NaN     NaN
+             coded                    0.254  0.015   0.395         0.873  0.007   0.974    NaN    NaN     NaN
+             remove_axis              0.002  0.000   0.017         0.000  0.000   0.004  0.939  0.993   0.539
+             remove_orth_normmatched  0.109  0.015   0.143         0.827  0.004   0.965  0.010  0.323   0.010
+g711u_loss10 add_axis                 0.009  0.000   0.072         0.068  0.000   0.327  0.687 -0.767   0.774
+             add_axis_shuffled        0.046  0.002   0.105         0.077  0.000   0.351  0.681 -0.864   0.773
+             add_orth_normmatched     0.002  0.000   0.002         0.000  0.000   0.000  0.003  0.584  -0.000
+             add_own_drift            0.006  0.000   0.049         0.035  0.000   0.353  0.705 -0.399   0.817
+             clean                    0.000  0.000   0.000         0.000  0.000   0.000    NaN    NaN     NaN
+             coded                    0.107  0.002   0.232         0.599  0.000   0.864    NaN    NaN     NaN
+             remove_axis              0.000  0.000   0.015         0.000  0.000   0.007  0.957  0.965   0.525
+             remove_orth_normmatched  0.109  0.002   0.171         0.599  0.000   0.849  0.018  0.055   0.005
+opus_nb_8k   add_axis                 0.009  0.002   0.037         0.024  0.000   0.114  0.500 -0.793   0.547
+             add_axis_shuffled        0.024  0.000   0.066         0.029  0.000   0.123  0.504 -1.216   0.544
+             add_orth_normmatched     0.000  0.000   0.002         0.000  0.000   0.000  0.005  0.091   0.005
+             add_own_drift            0.004  0.002   0.032         0.022  0.000   0.149  0.587 -0.543   0.641
+             clean                    0.000  0.000   0.000         0.000  0.000   0.000    NaN    NaN     NaN
+             coded                    0.064  0.006   0.134         0.309  0.002   0.557    NaN    NaN     NaN
+             remove_axis              0.000  0.000   0.009         0.000  0.000   0.002  0.961  1.235   0.736
+             remove_orth_normmatched  0.049  0.006   0.096         0.208  0.004   0.491  0.109  0.553   0.053
+
+CONFIRMATORY SET:
+                eer                fakes_accepted                real_rejected               
+model             A  codec control              A  codec control             A  codec control
+stage                                                                                        
+amrnb_4k75    0.251  0.016   0.402          0.005  0.043   0.003         0.886  0.004   0.979
+clean         0.002  0.003   0.001          0.041  0.073   0.033         0.000  0.000   0.000
+g711u_loss10  0.106  0.007   0.247          0.004  0.043   0.002         0.610  0.001   0.885
+opus_nb_8k    0.066  0.009   0.146          0.005  0.027   0.003         0.260  0.003   0.519
+
+MULTI-LAYER INTERVENTION, frozen detectors (share of mean genuine-score drop):
+layer                                          11     17     21     23
+model stage        variant                                            
+A     amrnb_4k75   add_axis                 0.424  0.878  1.008  1.007
+                   add_axis_shuffled        0.430  0.866  1.005  1.006
+                   add_orth_normmatched     0.003  0.010  0.072  0.097
+                   add_own_drift            0.543  0.863  1.002  0.998
+                   remove_axis              0.352  0.939  0.939  0.980
+                   remove_orth_normmatched  0.003  0.010  0.279  0.189
+      g711u_loss10 add_axis                 0.323  0.687  1.084  1.020
+                   add_axis_shuffled        0.327  0.681  1.082  1.020
+                   add_orth_normmatched     0.002  0.003  0.059  0.100
+                   add_own_drift            0.352  0.705  1.070  0.992
+                   remove_axis              0.734  0.957  0.966  0.975
+                   remove_orth_normmatched -0.013  0.018  0.236  0.201
+      opus_nb_8k   add_axis                 0.147  0.500  1.336  1.092
+                   add_axis_shuffled        0.159  0.504  1.333  1.091
+                   add_orth_normmatched     0.000  0.005  0.067  0.105
+                   add_own_drift            0.202  0.587  1.318  0.986
+                   remove_axis              0.716  0.961  0.966  0.971
+                   remove_orth_normmatched  0.056  0.109  0.206  0.087
+B     amrnb_4k75   add_axis                 0.184  0.460  1.011  0.947
+                   add_axis_shuffled        0.192  0.470  1.013  0.949
+                   add_orth_normmatched     0.101  0.179  0.493  0.651
+                   add_own_drift            0.381  0.630  1.148  1.010
+                   remove_axis              0.410  0.594  0.609  0.421
+                   remove_orth_normmatched  0.146  0.092  0.367  0.180
+      g711u_loss10 add_axis                 0.145  0.345  0.885  0.776
+                   add_axis_shuffled        0.141  0.343  0.889  0.782
+                   add_orth_normmatched     0.061  0.129  0.615  0.769
+                   add_own_drift            0.246  0.534  1.170  1.011
+                   remove_axis              0.354  0.571  0.575  0.266
+                   remove_orth_normmatched  0.116  0.168  0.487  0.328
+      opus_nb_8k   add_axis                 0.216  0.384  0.380  0.345
+                   add_axis_shuffled        0.208  0.368  0.376  0.346
+                   add_orth_normmatched     0.100  0.159  0.330  0.413
+                   add_own_drift            0.391  0.653  0.963  0.932
+                   remove_axis              0.610  0.720  0.428  0.236
+                   remove_orth_normmatched  0.276  0.302  0.363  0.344
+SLS   amrnb_4k75   add_axis                 0.222  0.763  0.620  0.001
+                   add_axis_shuffled        0.235  0.757  0.602  0.004
+                   add_orth_normmatched     0.001  0.003  0.005 -0.000
+                   add_own_drift            0.279  0.794  0.547  0.001
+                   remove_axis              0.540  0.906  0.994  0.345
+                   remove_orth_normmatched -0.030  0.019 -0.611 -0.134
+      g711u_loss10 add_axis                 0.195  0.671  0.642  0.001
+                   add_axis_shuffled        0.175  0.673  0.626  0.004
+                   add_orth_normmatched     0.001  0.001  0.011 -0.000
+                   add_own_drift            0.229  0.716  0.536  0.001
+                   remove_axis              0.674  0.948  0.995  0.373
+                   remove_orth_normmatched -0.025  0.023 -0.900 -0.163
+      opus_nb_8k   add_axis                 0.077  0.439  0.640  0.002
+                   add_axis_shuffled        0.072  0.425  0.626  0.006
+                   add_orth_normmatched     0.001  0.002  0.011 -0.000
+                   add_own_drift            0.104  0.578  0.506  0.001
+                   remove_axis              0.727  0.946  0.994  0.423
+                   remove_orth_normmatched  0.066  0.200 -1.248 -0.107
+SLSm  amrnb_4k75   add_axis                 0.534  0.879  0.833  0.162
+                   add_axis_shuffled        0.535  0.872  0.819  0.166
+                   add_orth_normmatched     0.139  0.289  0.294  0.048
+                   add_own_drift            0.610  0.904  0.801  0.150
+                   remove_axis              0.249  0.457  0.731  0.151
+                   remove_orth_normmatched -0.013  0.009 -0.268 -0.058
+      g711u_loss10 add_axis                 0.478  0.814  0.857  0.162
+                   add_axis_shuffled        0.475  0.821  0.845  0.164
+                   add_orth_normmatched     0.101  0.211  0.406  0.062
+                   add_own_drift            0.534  0.858  0.813  0.152
+                   remove_axis              0.320  0.511  0.755  0.150
+                   remove_orth_normmatched -0.008  0.016 -0.364 -0.062
+      opus_nb_8k   add_axis                 0.289  0.589  0.879  0.153
+                   add_axis_shuffled        0.291  0.584  0.869  0.152
+                   add_orth_normmatched     0.073  0.170  0.369  0.093
+                   add_own_drift            0.381  0.743  0.828  0.157
+                   remove_axis              0.404  0.518  0.771  0.137
+                   remove_orth_normmatched  0.045  0.113 -0.413 -0.009
+
+MULTI-LAYER INTERVENTION, real rejected:
+layer                                          11     17     21     23
+model stage        variant                                            
+A     amrnb_4k75   add_axis                 0.029  0.318  0.967  0.706
+                   add_axis_shuffled        0.050  0.349  0.899  0.770
+                   add_orth_normmatched     0.000  0.000  0.000  0.000
+                   add_own_drift            0.031  0.171  0.934  0.811
+                   clean                    0.000  0.000  0.000  0.000
+                   coded                    0.873  0.873  0.873  0.873
+                   remove_axis              0.020  0.000  0.000  0.000
+                   remove_orth_normmatched  0.868  0.827  0.000  0.355
+      g711u_loss10 add_axis                 0.007  0.068  0.882  0.478
+                   add_axis_shuffled        0.031  0.077  0.800  0.529
+                   add_orth_normmatched     0.000  0.000  0.000  0.000
+                   add_own_drift            0.007  0.035  0.601  0.493
+                   clean                    0.000  0.000  0.000  0.000
+                   coded                    0.601  0.601  0.601  0.601
+                   remove_axis              0.000  0.000  0.000  0.000
+                   remove_orth_normmatched  0.667  0.599  0.000  0.250
+      opus_nb_8k   add_axis                 0.004  0.024  0.656  0.250
+                   add_axis_shuffled        0.004  0.029  0.616  0.268
+                   add_orth_normmatched     0.000  0.000  0.000  0.000
+                   add_own_drift            0.002  0.022  0.360  0.248
+                   clean                    0.000  0.000  0.000  0.000
+                   coded                    0.309  0.309  0.309  0.309
+                   remove_axis              0.000  0.000  0.000  0.000
+                   remove_orth_normmatched  0.261  0.208  0.000  0.173
+B     amrnb_4k75   add_axis                 0.000  0.000  0.583  0.557
+                   add_axis_shuffled        0.000  0.002  0.583  0.559
+                   add_orth_normmatched     0.000  0.000  0.000  0.088
+                   add_own_drift            0.000  0.004  0.581  0.430
+                   clean                    0.000  0.000  0.000  0.000
+                   coded                    0.386  0.386  0.386  0.386
+                   remove_axis              0.031  0.000  0.000  0.000
+                   remove_orth_normmatched  0.224  0.329  0.000  0.311
+      g711u_loss10 add_axis                 0.000  0.000  0.292  0.228
+                   add_axis_shuffled        0.000  0.000  0.289  0.228
+                   add_orth_normmatched     0.000  0.000  0.000  0.088
+                   add_own_drift            0.000  0.000  0.298  0.094
+                   clean                    0.000  0.000  0.000  0.000
+                   coded                    0.046  0.046  0.046  0.046
+                   remove_axis              0.000  0.000  0.000  0.000
+                   remove_orth_normmatched  0.026  0.026  0.000  0.086
+      opus_nb_8k   add_axis                 0.000  0.000  0.035  0.033
+                   add_axis_shuffled        0.000  0.000  0.035  0.031
+                   add_orth_normmatched     0.000  0.000  0.000  0.007
+                   add_own_drift            0.000  0.000  0.035  0.015
+                   clean                    0.000  0.000  0.000  0.000
+                   coded                    0.009  0.009  0.009  0.009
+                   remove_axis              0.000  0.000  0.000  0.000
+                   remove_orth_normmatched  0.004  0.007  0.000  0.013
+SLS   amrnb_4k75   add_axis                 0.037  0.568  0.033  0.000
+                   add_axis_shuffled        0.059  0.546  0.184  0.000
+                   add_orth_normmatched     0.000  0.000  0.000  0.000
+                   add_own_drift            0.044  0.564  0.002  0.000
+                   clean                    0.000  0.000  0.000  0.000
+                   coded                    0.814  0.814  0.814  0.814
+                   remove_axis              0.011  0.000  0.000  0.134
+                   remove_orth_normmatched  0.846  0.759  0.930  0.886
+      g711u_loss10 add_axis                 0.020  0.322  0.004  0.000
+                   add_axis_shuffled        0.026  0.298  0.105  0.000
+                   add_orth_normmatched     0.000  0.000  0.000  0.000
+                   add_own_drift            0.011  0.300  0.002  0.000
+                   clean                    0.000  0.000  0.000  0.000
+                   coded                    0.647  0.647  0.647  0.647
+                   remove_axis              0.002  0.000  0.000  0.015
+                   remove_orth_normmatched  0.669  0.596  0.895  0.737
+      opus_nb_8k   add_axis                 0.007  0.096  0.004  0.000
+                   add_axis_shuffled        0.002  0.081  0.046  0.000
+                   add_orth_normmatched     0.000  0.000  0.000  0.000
+                   add_own_drift            0.007  0.101  0.000  0.000
+                   clean                    0.000  0.000  0.000  0.000
+                   coded                    0.241  0.241  0.241  0.241
+                   remove_axis              0.000  0.000  0.000  0.011
+                   remove_orth_normmatched  0.224  0.164  0.686  0.344
+SLSm  amrnb_4k75   add_axis                 0.037  0.568  0.033  0.000
+                   add_axis_shuffled        0.059  0.546  0.184  0.000
+                   add_orth_normmatched     0.000  0.000  0.000  0.000
+                   add_own_drift            0.044  0.564  0.002  0.000
+                   clean                    0.000  0.000  0.000  0.000
+                   coded                    0.814  0.814  0.814  0.814
+                   remove_axis              0.011  0.000  0.000  0.134
+                   remove_orth_normmatched  0.846  0.759  0.930  0.886
+      g711u_loss10 add_axis                 0.020  0.322  0.004  0.000
+                   add_axis_shuffled        0.026  0.298  0.105  0.000
+                   add_orth_normmatched     0.000  0.000  0.000  0.000
+                   add_own_drift            0.011  0.300  0.002  0.000
+                   clean                    0.000  0.000  0.000  0.000
+                   coded                    0.647  0.647  0.647  0.647
+                   remove_axis              0.002  0.000  0.000  0.015
+                   remove_orth_normmatched  0.669  0.596  0.895  0.737
+      opus_nb_8k   add_axis                 0.007  0.096  0.004  0.000
+                   add_axis_shuffled        0.002  0.081  0.046  0.000
+                   add_orth_normmatched     0.000  0.000  0.000  0.000
+                   add_own_drift            0.007  0.101  0.000  0.000
+                   clean                    0.000  0.000  0.000  0.000
+                   coded                    0.241  0.241  0.241  0.241
+                   remove_axis              0.000  0.000  0.000  0.011
+                   remove_orth_normmatched  0.224  0.164  0.686  0.344
