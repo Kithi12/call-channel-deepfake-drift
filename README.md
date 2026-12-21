@@ -4,7 +4,7 @@
 
 Code, notebooks and per-utterance results for:
 
-> K. K. Kaluarachchi, A. Aponso, and M. Edirisooriya, "Low-Bitrate Coding Pushes Genuine Speech Toward Spoof in XLS-R-Based Deepfake Detectors: A Layer-Wise Analysis," submitted to *IEEE Access*, 2026.
+> K. K. Kaluarachchi, A. Aponso, M. Edirisooriya, and L. Chandradeva, "Low-Bitrate Coding Pushes Genuine Speech Toward Spoof in XLS-R-Based Deepfake Detectors: A Layer-Wise Analysis," submitted to *IEEE Access*, 2026.
 
 This release (v1.7.0) matches the revised manuscript of December 2026; it adds three new seeds per arm for the codec-augmented fine-tuning (`week14/`, Table 11). v1.6.0 added the repeated codec-augmentation pilot with all 22 stages, held-out channels and real calls (`week13/`, Table 11), the multi-layer intervention (Section V-B) and speaker-level intervals for Table 7 to v1.5.0.
 Version DOI of the latest release: [10.5281/zenodo.25471644](https://doi.org/10.5281/zenodo.25471644)
@@ -167,7 +167,7 @@ Notes: G.711 frame loss is seeded per utterance. Outside week 7, Opus packet los
 
 ## Citation
 
-Please cite the paper and this archive. Citation metadata for all three authors is in `CITATION.cff`.
+Please cite the paper and this archive. Citation metadata for this software archive is in `CITATION.cff`.
 
 ## License
 
