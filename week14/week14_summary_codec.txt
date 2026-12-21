@@ -1,0 +1,126 @@
+WEEK 14: three new seeds per fine-tuning arm (codec)
+{
+ "written": "before any week-14 training or result",
+ "question": "How much do the codec-augmented and the no-codec control fine-tuning results vary across seeds?",
+ "arms": [
+  "codec"
+ ],
+ "seeds": [
+  11,
+  22,
+  33
+ ],
+ "models": [
+  "codec_s11",
+  "codec_s22",
+  "codec_s33"
+ ],
+ "training": "identical to week 13 (protocol13.json): checkpoint A, all weights trainable, ASVspoof 2019 LA train (25,380 clips), Adam lr 1e-06, weight decay 1e-4, batch 14, 4 epochs, final epoch evaluated, RawBoost setting 3 after coding; only the seed differs",
+ "seed_controls": "torch, numpy and random seeded with the run seed, data order seeded with seed*100+epoch; the codec drawn for each clip stays fixed (seed 2029) as in week 13; GPU kernels are not bit-reproducible",
+ "evaluation": {
+  "thresholds": "each model its own clean-dev EER threshold on the 1,000 dev utterances",
+  "stages": "clean and all 22 call stages on the 1,988 utterances (stops if any is missing)",
+  "geometry": "genuine and spoofed drift along each model's own clean class-mean axis (fit half) at layers [3, 7, 11, 17, 21, 23]",
+  "heldout": "the 12 held-out channels of Section VI-B",
+  "real_calls": "WhatsApp, SIM 2G, SIM 4G (no-call reference) and RTCFake (offline reference): behaviour at each model own threshold and drift along its own axis",
+  "confirmatory": "the 2,995 fresh utterances of Table 9: clean and the three core stages"
+ },
+ "reported": "mean, standard deviation and range over seeds per arm, next to the week-13 run, whatever the result"
+}
+
+ENVIRONMENT:
+{
+ "python": "3.12.13",
+ "torch": "2.12.1+cu130",
+ "gpu": "NVIDIA RTX A6000",
+ "commits": {
+  "SSL_Anti-spoofing": "4acaa61dcef5f7610f43aa4d0b29c4559b970cd2",
+  "aasist": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1"
+ },
+ "opusenc": "opusenc opus-tools 0.2 (using libopus 1.3.1)"
+}
+
+TRAINING LOG:
+      run   arm  seed  epoch  train_loss  dev_clean_eer  dev_amrnb475_eer  minutes
+codec_s11 codec    11      1      0.0674          0.002             0.016  15.2993
+codec_s11 codec    11      2      0.0289          0.002             0.012  15.1749
+codec_s11 codec    11      3      0.0133          0.002             0.010  15.6345
+codec_s11 codec    11      4      0.0126          0.000             0.010  15.4002
+codec_s22 codec    22      1      0.0960          0.000             0.010  15.4189
+codec_s22 codec    22      2      0.0258          0.000             0.012  15.3856
+codec_s22 codec    22      3      0.0250          0.002             0.008  15.0801
+codec_s22 codec    22      4      0.0146          0.002             0.006  15.3575
+codec_s33 codec    33      1      0.1032          0.002             0.016  15.7868
+codec_s33 codec    33      2      0.0274          0.002             0.012  15.3052
+codec_s33 codec    33      3      0.0226          0.002             0.008  15.5594
+codec_s33 codec    33      4      0.0105          0.000             0.010  15.8477
+
+TABLE 11 ROWS PER SEED (rates as fractions):
+                                codec_s11  codec_s22  codec_s33
+EER AMR-NB 4.75                    0.0131     0.0121     0.0181
+EER G.711 loss                     0.0060     0.0070     0.0050
+EER Opus 8                         0.0070     0.0050     0.0060
+EER Opus 20% loss                  0.0538     0.0518     0.0488
+EER worst stage                    0.0538     0.0518     0.0488
+EER unseen mean                    0.0096     0.0107     0.0093
+EER held-out mean                  0.0082     0.0070     0.0081
+EER confirmatory AMR               0.0194     0.0180     0.0220
+Clean fakes accepted, confirm.     0.1070     0.0415     0.1177
+EER SIM 2G                         0.2133     0.1467     0.2133
+EER SIM 4G                         0.1600     0.1200     0.2000
+Fakes accepted SIM 2G              0.9333     0.8533     0.8933
+Fakes accepted SIM 4G              0.9600     0.9067     0.9333
+Real rejected WhatsApp             0.0800     0.0133     0.0400
+Real rejected RTCFake              0.0230     0.2192     0.0188
+Fakes accepted RTCFake             0.5950     0.3150     0.6675
+Drift share L17 AMR                0.2147     0.1797     0.2356
+Drift cosine L17 AMR               0.6629     0.5558     0.6702
+
+MEAN / SD / RANGE PER ARM:
+                                 codec                        
+                                  mean     std     min     max
+EER AMR-NB 4.75                 0.0144  0.0032  0.0121  0.0181
+EER G.711 loss                  0.0060  0.0010  0.0050  0.0070
+EER Opus 8                      0.0060  0.0010  0.0050  0.0070
+EER Opus 20% loss               0.0515  0.0025  0.0488  0.0538
+EER worst stage                 0.0515  0.0025  0.0488  0.0538
+EER unseen mean                 0.0099  0.0008  0.0093  0.0107
+EER held-out mean               0.0078  0.0006  0.0070  0.0082
+EER confirmatory AMR            0.0198  0.0020  0.0180  0.0220
+Clean fakes accepted, confirm.  0.0887  0.0413  0.0415  0.1177
+EER SIM 2G                      0.1911  0.0385  0.1467  0.2133
+EER SIM 4G                      0.1600  0.0400  0.1200  0.2000
+Fakes accepted SIM 2G           0.8933  0.0400  0.8533  0.9333
+Fakes accepted SIM 4G           0.9333  0.0267  0.9067  0.9600
+Real rejected WhatsApp          0.0444  0.0336  0.0133  0.0800
+Real rejected RTCFake           0.0870  0.1145  0.0188  0.2192
+Fakes accepted RTCFake          0.5258  0.1862  0.3150  0.6675
+Drift share L17 AMR             0.2100  0.0282  0.1797  0.2356
+Drift cosine L17 AMR            0.6296  0.0641  0.5558  0.6702
+
+ALL 22 STAGES, EER PER SEED:
+model                                    codec_s11  codec_s22  codec_s33
+seen_in_training stage                                                  
+False            amrnb_5k9                  0.0060     0.0070     0.0060
+                 amrwb_12k65                0.0040     0.0030     0.0030
+                 amrwb_23k85                0.0020     0.0020     0.0030
+                 bandpass_300_3400          0.0050     0.0151     0.0050
+                 chain_bp_amr12k2_loss5     0.0161     0.0161     0.0181
+                 clean                      0.0020     0.0020     0.0020
+                 g711u                      0.0020     0.0050     0.0020
+                 g711u_burst10              0.0060     0.0060     0.0050
+                 g711u_burst5               0.0040     0.0050     0.0040
+                 gsm_fr                     0.0050     0.0040     0.0040
+                 nb_resample                0.0020     0.0050     0.0020
+                 opus_nb_8k_plc10           0.0312     0.0332     0.0302
+                 opus_nb_8k_plc20           0.0538     0.0518     0.0488
+                 opus_nb_8k_plc5            0.0161     0.0191     0.0161
+                 opus_wb_16k                0.0020     0.0020     0.0020
+                 opus_wb_24k                0.0020     0.0020     0.0020
+                 webrtc_amrnb_12k2          0.0040     0.0040     0.0040
+                 webrtc_only                0.0020     0.0020     0.0020
+True             amrnb_12k2                 0.0020     0.0080     0.0020
+                 amrnb_4k75                 0.0131     0.0121     0.0181
+                 amrnb_7k4                  0.0030     0.0091     0.0030
+                 g711u_loss10               0.0060     0.0070     0.0050
+                 opus_nb_8k                 0.0070     0.0050     0.0060

@@ -1,0 +1,28 @@
+{
+ "written": "before any week-14 training or result",
+ "question": "How much do the codec-augmented and the no-codec control fine-tuning results vary across seeds?",
+ "arms": [
+  "codec"
+ ],
+ "seeds": [
+  11,
+  22,
+  33
+ ],
+ "models": [
+  "codec_s11",
+  "codec_s22",
+  "codec_s33"
+ ],
+ "training": "identical to week 13 (protocol13.json): checkpoint A, all weights trainable, ASVspoof 2019 LA train (25,380 clips), Adam lr 1e-06, weight decay 1e-4, batch 14, 4 epochs, final epoch evaluated, RawBoost setting 3 after coding; only the seed differs",
+ "seed_controls": "torch, numpy and random seeded with the run seed, data order seeded with seed*100+epoch; the codec drawn for each clip stays fixed (seed 2029) as in week 13; GPU kernels are not bit-reproducible",
+ "evaluation": {
+  "thresholds": "each model its own clean-dev EER threshold on the 1,000 dev utterances",
+  "stages": "clean and all 22 call stages on the 1,988 utterances (stops if any is missing)",
+  "geometry": "genuine and spoofed drift along each model's own clean class-mean axis (fit half) at layers [3, 7, 11, 17, 21, 23]",
+  "heldout": "the 12 held-out channels of Section VI-B",
+  "real_calls": "WhatsApp, SIM 2G, SIM 4G (no-call reference) and RTCFake (offline reference): behaviour at each model own threshold and drift along its own axis",
+  "confirmatory": "the 2,995 fresh utterances of Table 9: clean and the three core stages"
+ },
+ "reported": "mean, standard deviation and range over seeds per arm, next to the week-13 run, whatever the result"
+}

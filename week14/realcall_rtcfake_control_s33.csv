@@ -1,0 +1,15 @@
+set,model,arm,seed,variant,eer,real_rejected,fakes_accepted,genuine_mean,spoof_mean,layer,share,cos
+rtcfake,control_s33,control,33,reference,0.3128262004175365,0.08768267223382047,0.62375,0.670599102973938,-2.1250998973846436,,,
+rtcfake,control_s33,control,33,call,0.302606993736952,0.24843423799582465,0.35875,-0.8744463324546814,-3.2406983375549316,,,
+rtcfake,control_s33,control,33,drift_genuine,,,,,,3.0,0.2132486253976822,0.48598021268844604
+rtcfake,control_s33,control,33,drift_spoof,,,,,,3.0,0.1934800148010254,0.5111215114593506
+rtcfake,control_s33,control,33,drift_genuine,,,,,,7.0,0.08741927146911621,0.46814513206481934
+rtcfake,control_s33,control,33,drift_spoof,,,,,,7.0,0.13093975186347961,0.6602463126182556
+rtcfake,control_s33,control,33,drift_genuine,,,,,,11.0,0.08091413974761963,0.5467608571052551
+rtcfake,control_s33,control,33,drift_spoof,,,,,,11.0,0.12750889360904694,0.7381206750869751
+rtcfake,control_s33,control,33,drift_genuine,,,,,,17.0,0.10309538245201111,0.7333158254623413
+rtcfake,control_s33,control,33,drift_spoof,,,,,,17.0,0.16291704773902893,0.8782516121864319
+rtcfake,control_s33,control,33,drift_genuine,,,,,,21.0,0.18920914828777313,0.9853204488754272
+rtcfake,control_s33,control,33,drift_spoof,,,,,,21.0,0.17061486840248108,0.989873468875885
+rtcfake,control_s33,control,33,drift_genuine,,,,,,23.0,0.181925430893898,0.9793947339057922
+rtcfake,control_s33,control,33,drift_spoof,,,,,,23.0,0.16072358191013336,0.9793391823768616

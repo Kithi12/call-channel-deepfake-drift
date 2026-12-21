@@ -6,8 +6,8 @@ Code, notebooks and per-utterance results for:
 
 > K. K. Kaluarachchi, A. Aponso, and M. Edirisooriya, "Low-Bitrate Coding Pushes Genuine Speech Toward Spoof in XLS-R-Based Deepfake Detectors: A Layer-Wise Analysis," submitted to *IEEE Access*, 2026.
 
-This release (v1.6.0) matches the revised manuscript of December 2026; it adds the repeated codec-augmentation pilot with all 22 stages, held-out channels and real calls (`week13/`, Table 11), the multi-layer intervention (Section V-B) and speaker-level intervals for Table 7 to v1.5.0.
-Version DOI of the latest release: [10.5281/zenodo.25445250](https://doi.org/10.5281/zenodo.25445250)
+This release (v1.7.0) matches the revised manuscript of December 2026; it adds three new seeds per arm for the codec-augmented fine-tuning (`week14/`, Table 11). v1.6.0 added the repeated codec-augmentation pilot with all 22 stages, held-out channels and real calls (`week13/`, Table 11), the multi-layer intervention (Section V-B) and speaker-level intervals for Table 7 to v1.5.0.
+Version DOI of the latest release: [10.5281/zenodo.25426039](https://doi.org/10.5281/zenodo.25426039)
 
 **DOIs.** `10.5281/zenodo.24440109` is the *concept* DOI: it always resolves to the newest release (the badge above). Each release also has its own *version* DOI, shown on its Zenodo page. The paper cites the version DOI of the release that matches it.
 
@@ -21,7 +21,7 @@ ASVspoof 2019 LA evaluation audio (1,988 utterances) is passed through 22 sample
 pilot_lib.py        shared code: call-stage simulator, codec-delay alignment, detector loaders,
                     layer taps and interventions (LayerShift), metrics
 subset.csv          the 1,988 evaluation and 998 development utterances (ASVspoof 2019 LA, seed 1234)
-notebooks/          one notebook per stage of the work (week1 ... week13), see below
+notebooks/          one notebook per stage of the work (week1 ... week14), see below
 scores/, scores_B/  per-utterance scores per call stage, checkpoints A and B (eval__<stage>.csv)
 week1/              behaviour per stage
 week2/              layer geometry, probes, first test-time correction, threshold robustness, ElevenLabs
@@ -49,6 +49,8 @@ week12/             codec-augmented fine-tuning of checkpoint A and its no-codec
                     training log, 22-stage behaviour, geometry, intervention, confirmatory test
 week13/             the fine-tuning pilot repeated (weights kept), all 22 stages, held-out channels, real calls,
                     and the multi-layer intervention on the frozen detectors
+week14/             three new seeds (11, 22, 33) per fine-tuning arm, codec and control: all 22 stages, held-out
+                    channels, confirmatory set, real calls (Table 11; weights not released)
 tools/thunder/      scripts used to run notebooks on a rented GPU (Thunder Compute,
                     NVIDIA L40 and RTX A6000)
 ```
@@ -91,6 +93,7 @@ tools/thunder/      scripts used to run notebooks on a rented GPU (Thunder Compu
 | Sec. VI-C (frozen HuBERT, WavLM and XLS-R) | `week9_xlsr/` (frozen XLS-R); `week9/week9_summary_L17.txt`, `week9/axis_split_L17.csv`, `week9/behaviour_22_stages.csv`, `week9/geometry_22_stages.csv`, `week9/drift_ranks_damage.csv`, `week9/heads.json`, `week9/head_HUB.pt`, `week9/head_WLM.pt`, `week9/week9_layers.png`; layer 9: `week9/axis_split_L9.csv`, `week9/week9_summary_L9.txt` |
 | Sec. VI-D (first run of the fine-tuning pilot) | `week12/week12_summary.txt`, `week12/protocol12.json`, `week12/train_log.csv`, `week12/train_list.csv`, `week12/behaviour_22_stages.csv`, `week12/confirmatory.csv`, `week12/fresh_manifest.csv`, `week12/geometry.csv`, `week12/intervention_L17.csv`, `week12/int_<model>_<stage>.csv`, `week12/ranking.csv` (summaries; the fine-tuned weights, 3.8 GB each, are not released) |
 | Table 11, Sec. VI-D (repeated fine-tuning pilot: 22 stages, held-out channels, real calls, layer-17 intervention, confirmatory) | `week13/week13_summary.txt`, `week13/protocol13.json`, `week13/train_log.csv`, `week13/behaviour_22_stages.csv`, `week13/heldout_12.csv`, `week13/realcall_finetuned.csv` (per clip: `week13/realcall_scores_<set>_<A,control,codec>.csv`), `week13/geometry.csv`, `week13/intervention_L17.csv`, `week13/confirmatory.csv` (summaries; the fine-tuned weights are not released) |
+| Table 11, Sec. VI-D (three seeds per arm, mean and SD) | `week14/table11_summary_<codec,control>.csv`, per seed `week14/table11_per_seed_<codec,control>.csv`, `week14/week14_summary_<codec,control>.txt`, `week14/protocol14_<codec,control>.json`, `week14/train_log_<codec,control>.csv`, `week14/behaviour_22_stages_*.csv`, `week14/heldout_12_*.csv`, `week14/confirmatory_*.csv`, `week14/realcall_seeds_*.csv` (per clip: `week14/realcall_scores_<set>_<arm>_s<seed>.csv`), `week14/geometry_*.csv` |
 | Sec. V-B (intervention at layers 11, 17, 21 and 23, frozen A, B and XLSR-SLS) | `week13/multilayer_intervention.csv`, `week13/multilayer_<A,B,SLS>.csv` (summaries) |
 
 Scores are each detector's bona fide logit (higher = more genuine). Rates use each detector's clean development EER threshold. The CSV column `actDCF_asv5` is the ASVspoof 5 detection cost at that threshold (DCF<sub>thr</sub> in the paper), not the official Bayes-threshold actDCF.
@@ -119,6 +122,7 @@ Scores are each detector's bona fide logit (higher = more genuine). Rates use ea
 | `week11_realcall_interventions_thunder.ipynb` (`_colab` and `_kaggle` variants; resumes from saved `rows_*.csv`) | Colab, then Thunder Compute, RTX A6000 | `week11/`; executed copy: `week11/week11_executed_thunder.ipynb` (its week 8 figure cell failed to render a label, which no result uses) |
 | `week12_finetune_thunder.ipynb` (two fine-tuning runs, about 1 h each, then evaluation; its Opus packet-loss stages were skipped because that machine's opusenc lacked `--speech`) | Thunder Compute, RTX A6000 | `week12/`; executed copy: `week12/week12_executed_thunder.ipynb` |
 | `week13_finetune_realcalls_thunder.ipynb` (repeats week 12 with opus-tools 0.2, keeps the weights, adds held-out channels, real calls and the multi-layer intervention; stops if any stage is missing; optional backup of each result to a private Hugging Face repository) | Thunder Compute, RTX A6000 | `week13/`; executed copy: `week13/week13_executed_thunder.ipynb` (its week 8 figure cell failed to render a label, which no result uses) |
+| `week14_seeds_thunder.ipynb` (the week-13 fine-tuning with three new seeds per arm; set `W14_ARMS` to run one arm per instance; every model's weights and results backed up to a private Hugging Face repository) | Thunder Compute, two RTX A6000 instances | `week14/`; executed copies: `week14/week14_executed_<codec,control>_thunder.ipynb` (the same week 8 figure cell failed to render a label, which no result uses) |
 
 Each notebook skips steps whose outputs already exist. Where a notebook expects data from Google Drive, the link is replaced by `<YOUR_GOOGLE_DRIVE_LINK>` or left blank: put your own copy of the data there, or attach it as a Kaggle Dataset. To run a notebook on a rented GPU with the same `/kaggle/...` paths, see `tools/thunder/` (`bash thunder_setup.sh "<DRIVE_FOLDER_LINK>"`, then `bash thunder_run.sh <notebook>`; week 11 and week 12 have their own setup scripts, `thunder_setup_w11.sh`, `thunder_setup_w12.sh` and `thunder_setup_w13.sh`; the last two download ASVspoof 2019 LA from Zenodo record 6906306, and the last builds opus-tools 0.2 for the Opus packet-loss stages). Hugging Face and Kaggle credentials are read from the environment or the platform's secrets and are never stored in a notebook.
 
@@ -144,6 +148,7 @@ Notes: G.711 frame loss is seeded per utterance. Outside week 7, Opus packet los
 
 ## Version History
 
+- **v1.7.0** (December 2026): three new seeds (11, 22, 33) per arm for the codec-augmented fine-tuning and its control, evaluated on all 22 stages, the held-out channels, the confirmatory set and real calls (`week14/`, `notebooks/week14_seeds_thunder.ipynb`, `tools/thunder/thunder_setup_w14.sh`); Table 11 now reports mean and standard deviation over seeds.
 - **v1.6.0** (December 2026): the codec-augmentation pilot repeated with all 22 stages (opus-tools 0.2), the 12 held-out channels, WhatsApp, SIM and RTCFake for A, the control and the codec model, and the intervention at layers 11, 17, 21 and 23 for the frozen detectors (`week13/`); speaker-level intervals for Table 7 (`week3/speaker_level_table7.*`). Table numbering follows the revised manuscript (the operating-point and held-out-prediction tables were removed, so the confirmatory test is Table 8, ASVspoof 2021 Table 9, the real-call intervention Table 10 and the fine-tuning pilot Table 11).
 - **v1.5.0** (December 2026): layer-17 interventions on our WhatsApp and SIM calls and on RTCFake, with norm-matched orthogonal, shuffled and equal-norm random controls (`week11/`, Table 11), dose-response on the simulated core stages (`week11/dose_*`, Section V-B), and codec-augmented fine-tuning of checkpoint A with a no-codec control (`week12/`, Section VI-D, Table 13). README numbering follows the manuscript (the ASVspoof 2021 per-layer figure was removed, so the drift-to-damage figure is now Fig. 5 and the held-out-channel table Table 12).
 - **v1.4.2** (December 2026): equal-norm random control, development-attack axis and frame-level patching for checkpoints A, B and XLSR-SLS (`week10/*_v3*`, `week10/*_v4_frames*`, Section V-B); README section numbers updated to the final manuscript.

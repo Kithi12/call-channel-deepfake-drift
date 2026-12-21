@@ -15,8 +15,8 @@ authors:
     given-names: Maninda
     orcid: "https://orcid.org/0009-0007-0340-8940"
     affiliation: "Informatics Institute of Technology, Colombo, Sri Lanka"
-version: 1.6.0
-date-released: 2026-12-20
+version: 1.7.0
+date-released: 2026-12-21
 license: MIT
 repository-code: "https://github.com/Kithi12/call-channel-deepfake-drift"
 identifiers:

@@ -1,0 +1,15 @@
+set,model,arm,seed,variant,eer,real_rejected,fakes_accepted,genuine_mean,spoof_mean,layer,share,cos
+whatsapp,codec_s11,codec,11,reference,0.12,0.04,0.29333333333333333,1.41788911819458,-3.2334744930267334,,,
+whatsapp,codec_s11,codec,11,call,0.08,0.08,0.10666666666666667,0.05881926044821739,-3.7181200981140137,,,
+whatsapp,codec_s11,codec,11,drift_genuine,,,,,,3.0,0.02430068328976631,0.020656229928135872
+whatsapp,codec_s11,codec,11,drift_spoof,,,,,,3.0,0.2764450013637543,0.28511688113212585
+whatsapp,codec_s11,codec,11,drift_genuine,,,,,,7.0,0.11898230016231537,0.19572216272354126
+whatsapp,codec_s11,codec,11,drift_spoof,,,,,,7.0,0.30714866518974304,0.5475204586982727
+whatsapp,codec_s11,codec,11,drift_genuine,,,,,,11.0,0.17383041977882385,0.3403097987174988
+whatsapp,codec_s11,codec,11,drift_spoof,,,,,,11.0,0.2900777757167816,0.6230484843254089
+whatsapp,codec_s11,codec,11,drift_genuine,,,,,,17.0,0.15498299896717072,0.4089767038822174
+whatsapp,codec_s11,codec,11,drift_spoof,,,,,,17.0,0.31655246019363403,0.7334482669830322
+whatsapp,codec_s11,codec,11,drift_genuine,,,,,,21.0,0.18587510287761688,0.880713164806366
+whatsapp,codec_s11,codec,11,drift_spoof,,,,,,21.0,0.16332516074180603,0.9277770519256592
+whatsapp,codec_s11,codec,11,drift_genuine,,,,,,23.0,0.16515426337718964,0.796430230140686
+whatsapp,codec_s11,codec,11,drift_spoof,,,,,,23.0,0.1475800722837448,0.8809348940849304
