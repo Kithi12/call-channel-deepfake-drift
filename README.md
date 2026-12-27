@@ -7,7 +7,7 @@ Code, notebooks and per-utterance results for:
 > K. K. Kaluarachchi, A. Aponso, L. Chandradeva, and M. Edirisooriya, "Low-Bitrate Coding Pushes Genuine Speech Toward Spoof in XLS-R-Based Deepfake Detectors: A Layer-Wise Analysis," submitted to *IEEE Access*, 2026.
 
 This release (v1.8.0) matches the submitted manuscript of December 2026. It adds no new runs. It adds scripts that recompute the new columns of Tables 4 and 5 and the alignment check of Section III-C, and that redraw Figs. 1, 3 and 4. v1.7.0 added three new seeds per arm for the codec-augmented fine-tuning (`week14/`, Table 11). v1.6.0 added the repeated codec-augmentation pilot with all 22 stages, held-out channels and real calls (`week13/`, Table 11), the multi-layer intervention (Section V-B) and speaker-level intervals for Table 7 to v1.5.0.
-The version DOI of this release is shown on its Zenodo page. The previous release, v1.7.0, is [10.5281/zenodo.25471644](https://doi.org/10.5281/zenodo.25471644).
+The version DOI of this release is shown on its Zenodo page. The previous release, v1.8.0, is [10.5281/zenodo.25682434](https://doi.org/10.5281/zenodo.25682434).
 
 **DOIs.** `10.5281/zenodo.24440109` is the *concept* DOI: it always resolves to the newest release (the badge above). Each release also has its own *version* DOI, shown on its Zenodo page. The paper cites the version DOI of the release that matches it.
 
