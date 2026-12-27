@@ -6,14 +6,14 @@ Code, notebooks and per-utterance results for:
 
 > K. K. Kaluarachchi, A. Aponso, L. Chandradeva, and M. Edirisooriya, "Low-Bitrate Coding Pushes Genuine Speech Toward Spoof in XLS-R-Based Deepfake Detectors: A Layer-Wise Analysis," submitted to *IEEE Access*, 2026.
 
-This release (v1.7.0) matches the revised manuscript of December 2026; it adds three new seeds per arm for the codec-augmented fine-tuning (`week14/`, Table 11). v1.6.0 added the repeated codec-augmentation pilot with all 22 stages, held-out channels and real calls (`week13/`, Table 11), the multi-layer intervention (Section V-B) and speaker-level intervals for Table 7 to v1.5.0.
-Version DOI of the latest release (v1.7.0): [10.5281/zenodo.25471644](https://doi.org/10.5281/zenodo.25471644)
+This release (v1.8.0) matches the submitted manuscript of December 2026. It adds no new runs. It adds scripts that recompute the new columns of Tables 4 and 5 and the alignment check of Section III-C, and that redraw Figs. 1, 3 and 4. v1.7.0 added three new seeds per arm for the codec-augmented fine-tuning (`week14/`, Table 11). v1.6.0 added the repeated codec-augmentation pilot with all 22 stages, held-out channels and real calls (`week13/`, Table 11), the multi-layer intervention (Section V-B) and speaker-level intervals for Table 7 to v1.5.0.
+The version DOI of this release is shown on its Zenodo page. The previous release, v1.7.0, is [10.5281/zenodo.25471644](https://doi.org/10.5281/zenodo.25471644).
 
 **DOIs.** `10.5281/zenodo.24440109` is the *concept* DOI: it always resolves to the newest release (the badge above). Each release also has its own *version* DOI, shown on its Zenodo page. The paper cites the version DOI of the release that matches it.
 
 ## What the study does
 
-ASVspoof 2019 LA evaluation audio (1,988 utterances) is passed through 22 sample-aligned call stages (band-limiting, resampling, G.711, AMR-NB/WB, GSM, Opus, frame and packet loss, WebRTC processing) and 12 held-out channels. Three frozen detectors built on XLS-R (two SSL-AASIST checkpoints and XLSR-SLS), plus the raw-waveform AASIST for behaviour, score each clean and call copy. The call-induced drift is followed through the 24 XLS-R layers, tested per utterance by adding it to clean activations and removing it from call activations (with orthogonal, random and harmless-codec controls), and related to how much each channel hurts each detector. Frozen HuBERT Large, WavLM Large and XLS-R backbones are checked the same way, and checkpoint A is fine-tuned with and without codec-augmented training audio. External checks: ASVspoof 2021 LA (real transmission), RTCFake (paired real-app recordings), ElevenLabs/Respeecher fakes, and our own calls: ten WhatsApp calls with a no-call control, and twenty SIM-to-SIM mobile calls (ten on 2G, ten on 4G).
+ASVspoof 2019 LA evaluation audio (1,988 utterances) is passed through 22 call stages (band-limiting, resampling, G.711, AMR-NB/WB, GSM, Opus, frame and packet loss, WebRTC processing) and 12 held-out channels. Each copy is aligned to its clean original by cross-correlation, which is not exact for every pair (Section III-C of the paper). Three frozen detectors built on XLS-R (two SSL-AASIST checkpoints and XLSR-SLS), plus the raw-waveform AASIST for behaviour, score each clean and call copy. The call-induced drift is followed through the 24 XLS-R layers, tested per utterance by adding it to clean activations and removing it from call activations (with orthogonal, random and harmless-codec controls), and related to how much each channel hurts each detector. Frozen HuBERT Large, WavLM Large and XLS-R backbones are checked the same way, and checkpoint A is fine-tuned with and without codec-augmented training audio. External checks: ASVspoof 2021 LA (real transmission), RTCFake (paired real-app recordings), ElevenLabs/Respeecher fakes, and our own calls: ten WhatsApp calls with a no-call control, and twenty SIM-to-SIM mobile calls (ten on 2G, ten on 4G).
 
 ## Repository layout
 
@@ -53,6 +53,8 @@ week14/             three new seeds (11, 22, 33) per fine-tuning arm, codec and 
                     channels, confirmatory set, real calls (Table 11; weights not released)
 tools/thunder/      scripts used to run notebooks on a rented GPU (Thunder Compute,
                     NVIDIA L40 and RTX A6000)
+tools/recompute_tables_4_5.py  mid-gap column of Table 4, EER in Table 5, alignment check (Sec. III-C)
+tools/plot_fig1_3_4.py         redraws Figs. 1, 3 and 4 from the released scores
 ```
 
 ## Which file reproduces what (numbering as in the submitted manuscript)
@@ -61,8 +63,9 @@ tools/thunder/      scripts used to run notebooks on a rented GPU (Thunder Compu
 |---|---|
 | Table 2 (call stages) | `pilot_lib.py` (stage definitions) |
 | Sec. III-A, IV-A (port parity, provenance) | `week10/parity_released_weights.csv`, `week10/provenance.json`, `week10/environment.json`; local checks: `week10/analysis/parity/` |
-| Fig. 1, Table 3 (behaviour per stage, A and B) | `week1/summary_week1.csv`; per utterance: `scores/`, `scores_B/` |
-| Table 4 (realistic channels) | `scores/eval__*`; `week2/week2_results.csv`; all detectors: `week04/behaviour_all_stages.csv` |
+| Fig. 1, Table 3 (behaviour per stage, A and B) | `week1/summary_week1.csv`; per utterance: `scores/`, `scores_B/`; plot: `python tools/plot_fig1_3_4.py . <output folder>` |
+| Table 4 (realistic channels) | `scores/eval__*`; `week2/week2_results.csv`; all detectors: `week04/behaviour_all_stages.csv`; mid-gap column: `python tools/recompute_tables_4_5.py` |
+| Sec. III-C (alignment check) | column `lag` in `scores/eval__*.csv`; `python tools/recompute_tables_4_5.py` |
 | Speaker-clustered intervals (Sec. III-D, IV) | `week10/analysis/speaker_bootstrap_2000.csv` (`python week10/analysis/speaker_bootstrap.py`); `week10/speaker_split.csv` |
 | Sec. IV-D (threshold robustness) | `week2/week2_threshold_robustness.csv` |
 | Sec. IV-F (silence, loudness, floor) | `scores/*__rms.csv`, `scores/*__trim.csv`, `week3/shortcut_controls.csv` |
@@ -70,12 +73,12 @@ tools/thunder/      scripts used to run notebooks on a rented GPU (Thunder Compu
 | Sec. IV-H (other detectors) | `week04/behaviour_all_stages.csv`, `week04/sls_gates.csv`, `week5/aasist_week4_stages.csv` |
 | Sec. IV-I (controlled packet loss) | `week7/packet_loss_controlled.csv` |
 | Fig. 2, Sec. V-A, V-C (layer geometry, probes; plot: `python week2/plot_fig2.py week2/inside_geometry.csv fig2.pdf`) | `week2/inside_geometry.csv`, `week2/inside_probes.csv`, `week04/geometry_all_stages.csv`; speaker-resampled intervals: `week10/geometry_speaker_intervals.csv` |
-| Fig. 3 (noise vs coding by layer) | `week5/heldout_stages.csv` (columns `proj_L0`...`proj_L23`), `week04/geometry_all_stages.csv` |
-| Table 5, Sec. V-B (per-utterance intervention with controls) | `week10/intervention_results_v2.csv`; per utterance: `week10/intervention_scores_v2_<A,B,SLS,SLSm>_L17_<stage>.csv` (SLSm = XLSR-SLS on the logit margin); sample and protocol: `week10/intervention_sample.csv`, `week10/protocol10.json`; earlier run: `week10/intervention_results.csv`; earlier transplant: `week5/transplant_by_layer.csv`, `week04/axis_split.csv` |
+| Fig. 3 (noise vs coding by layer) | `week5/heldout_stages.csv` (columns `proj_L0`...`proj_L23`), `week04/geometry_all_stages.csv`; plot: `tools/plot_fig1_3_4.py` |
+| Table 5, Sec. V-B (per-utterance intervention with controls; EER: `python tools/recompute_tables_4_5.py`) | `week10/intervention_results_v2.csv`; per utterance: `week10/intervention_scores_v2_<A,B,SLS,SLSm>_L17_<stage>.csv` (SLSm = XLSR-SLS on the logit margin); sample and protocol: `week10/intervention_sample.csv`, `week10/protocol10.json`; earlier run: `week10/intervention_results.csv`; earlier transplant: `week5/transplant_by_layer.csv`, `week04/axis_split.csv` |
 | Sec. V-B (equal-norm random control, development-attack axis, frame-level patching) | `week10/intervention_results_v3.csv`, `week10/intervention_summary_v3.csv`, `week10/intervention_results_v4_frames.csv`, `week10/w10c_scores_*.npz`, `week10/w10d_scores_*.npz`, `week10/devaxis_*.npy`, `week10/week10e_summary.txt` |
 | Sec. V-D (nearest attacks) | `week5/nearest_attack.csv` |
 | Table 6 (corrections by layer) | `week2/test_time_fix.csv`, `week3/layer_sweep.csv` |
-| Fig. 4 (layer sweep, chosen layer) | `week3/layer_sweep.csv`, `week3/chosen_layers.json`; other splits: `week5/multi_split_layer_choice.csv` |
+| Fig. 4 (layer sweep, chosen layer) | `week3/layer_sweep.csv`, `week3/chosen_layers.json`; plot: `tools/plot_fig1_3_4.py`; other splits: `week5/multi_split_layer_choice.csv` |
 | Table 7 (baselines at layer 17) | `week3/baselines_at_chosen_layer.csv`, `week3/random_draws_L17.csv`, `week3/speaker_level_table7.csv` (speaker-level intervals, `week3/speaker_level_table7.py`), `week3/speaker_level_bootstrap.csv` (`python week3/speaker_bootstrap.py`) |
 | Sec. V-E (operating point, a table in earlier versions), call gate | `week3/baselines_at_chosen_layer.csv`, `week3/gate_end_to_end.csv`, `week3/gate_detection.csv` |
 | Table 8 (confirmatory test) | `week7/confirmatory_results.csv`, `week7/fresh_scores_<stage>.csv`, `week7/confirmatory_per_attack.csv`, `week7/protocol.json` |
@@ -148,6 +151,7 @@ Notes: G.711 frame loss is seeded per utterance. Outside week 7, Opus packet los
 
 ## Version History
 
+- **v1.8.0** (December 2026): no new runs. `tools/recompute_tables_4_5.py` (mid-gap column of Table 4, EER in Table 5, alignment check of Section III-C) and `tools/plot_fig1_3_4.py` (Figs. 1, 3 and 4); the README no longer calls every pair sample-aligned; L. Chandradeva added to the citation file.
 - **v1.7.0** (December 2026): three new seeds (11, 22, 33) per arm for the codec-augmented fine-tuning and its control, evaluated on all 22 stages, the held-out channels, the confirmatory set and real calls (`week14/`, `notebooks/week14_seeds_thunder.ipynb`, `tools/thunder/thunder_setup_w14.sh`); Table 11 now reports mean and standard deviation over seeds.
 - **v1.6.0** (December 2026): the codec-augmentation pilot repeated with all 22 stages (opus-tools 0.2), the 12 held-out channels, WhatsApp, SIM and RTCFake for A, the control and the codec model, and the intervention at layers 11, 17, 21 and 23 for the frozen detectors (`week13/`); speaker-level intervals for Table 7 (`week3/speaker_level_table7.*`). Table numbering follows the revised manuscript (the operating-point and held-out-prediction tables were removed, so the confirmatory test is Table 8, ASVspoof 2021 Table 9, the real-call intervention Table 10 and the fine-tuning pilot Table 11).
 - **v1.5.0** (December 2026): layer-17 interventions on our WhatsApp and SIM calls and on RTCFake, with norm-matched orthogonal, shuffled and equal-norm random controls (`week11/`, Table 11), dose-response on the simulated core stages (`week11/dose_*`, Section V-B), and codec-augmented fine-tuning of checkpoint A with a no-codec control (`week12/`, Section VI-D, Table 13). README numbering follows the manuscript (the ASVspoof 2021 per-layer figure was removed, so the drift-to-damage figure is now Fig. 5 and the held-out-channel table Table 12).
