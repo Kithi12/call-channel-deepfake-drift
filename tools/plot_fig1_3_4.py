@@ -20,7 +20,7 @@ for c, d in (('A', 'scores'), ('B', 'scores_B')):
         x = pd.read_csv(f'{R}/{d}/eval__{s}.csv'); g = x.score[x.label == 1].values; f = x.score[x.label == 0].values
         val[c, s] = (eer(g, f), 100 * (g < thr).mean())
 fig, axs = plt.subplots(1, 2, figsize=(7.0, 3.05), sharey=True); y = np.arange(len(st)); h = 0.38
-for i, (ax, xl, top) in enumerate(zip(axs, ('EER (%)', 'Real callers rejected at the clean threshold (%)'), (32, 100))):
+for i, (ax, xl, top) in enumerate(zip(axs, ('EER (%)', 'Genuine utterances rejected, clean threshold (%)'), (32, 100))):
     for c, col, o in (('A', A, -h / 2), ('B', B, h / 2)):
         w = [val[c, s][i] for s, _ in st]
         ax.barh(y + o, w, h, color=col, label='Checkpoint ' + c)

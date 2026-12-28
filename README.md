@@ -6,8 +6,7 @@ Code, notebooks and per-utterance results for:
 
 > K. K. Kaluarachchi, A. Aponso, L. Chandradeva, and M. Edirisooriya, "Low-Bitrate Coding Pushes Genuine Speech Toward Spoof in XLS-R-Based Deepfake Detectors: A Layer-Wise Analysis," submitted to *IEEE Access*, 2026.
 
-This release (v1.8.0) matches the submitted manuscript of December 2026. It adds no new runs. It adds scripts that recompute the new columns of Tables 4 and 5 and the alignment check of Section III-C, and that redraw Figs. 1, 3 and 4. v1.7.0 added three new seeds per arm for the codec-augmented fine-tuning (`week14/`, Table 11). v1.6.0 added the repeated codec-augmentation pilot with all 22 stages, held-out channels and real calls (`week13/`, Table 11), the multi-layer intervention (Section V-B) and speaker-level intervals for Table 7 to v1.5.0.
-The version DOI of this release is shown on its Zenodo page. The previous release, v1.8.0, is [10.5281/zenodo.25682434](https://doi.org/10.5281/zenodo.25682434).
+This release (v1.8.1) matches the submitted manuscript of December 2026. It adds no new runs. It lists which results are released per utterance and which as summaries, describes the use of AI tools, and updates the figure scripts. v1.8.0 added scripts that recompute the new columns of Tables 4 and 5 and the alignment check of Section III-C, and that redraw Figs. 1, 3 and 4. v1.7.0 added three new seeds per arm for the codec-augmented fine-tuning (`week14/`, Table 11). v1.6.0 added the repeated codec-augmentation pilot with all 22 stages, held-out channels and real calls (`week13/`, Table 11), the multi-layer intervention (Section V-B) and speaker-level intervals for Table 7 to v1.5.0.
 
 **DOIs.** `10.5281/zenodo.24440109` is the *concept* DOI: it always resolves to the newest release (the badge above). Each release also has its own *version* DOI, shown on its Zenodo page. The paper cites the version DOI of the release that matches it.
 
@@ -55,6 +54,7 @@ tools/thunder/      scripts used to run notebooks on a rented GPU (Thunder Compu
                     NVIDIA L40 and RTX A6000)
 tools/recompute_tables_4_5.py  mid-gap column of Table 4, EER in Table 5, alignment check (Sec. III-C)
 tools/plot_fig1_3_4.py         redraws Figs. 1, 3 and 4 from the released scores
+tools/relabel_fig5.py          changes only the y-axis label of Fig. 5
 ```
 
 ## Which file reproduces what (numbering as in the submitted manuscript)
@@ -149,8 +149,19 @@ Each notebook skips steps whose outputs already exist. Where a notebook expects 
 
 Notes: G.711 frame loss is seeded per utterance. Outside week 7, Opus packet loss uses `opusdec --packet-loss`, which draws losses from an unseeded generator, so every file gets the same loss pattern at a given rate; week 7 uses one libopus encoder/decoder with five seeded patterns per rate. Encoders through ffmpeg 7.0.2: libopencore-amrnb (AMR-NB), libvo-amrwbenc (AMR-WB), libopus (Opus), libgsm (GSM full rate). The software versions of the verification run are in `week10/environment.json`.
 
+## What is released per utterance and what as summaries
+
+Per-utterance scores are released for the main behavioural results (checkpoints A and B on all 22 stages), the layer-17 interventions (simulated stages and real calls), the confirmatory test, drift removal (week 3) and the real-call scores.
+
+Only summary values are released for the ASVspoof 2021 LA results (Table 9), the geometry and probe analyses (Figs. 2 and 3), the 12 held-out channels (Fig. 5), the frozen backbones (Section VI-C), the multi-layer intervention (Section V-B), the other Table 6 variants, the controlled packet-loss test, the codec-agnostic gate, the equal-tuning comparison, the corrections on RTCFake and our own calls, and the simulated stages of Section VI-D. Fine-tuned weights and audio are not released.
+
+## Use of AI tools
+
+Claude (Anthropic) and ChatGPT (OpenAI) were used to write first versions of the code and plotting scripts, to help check and interpret result summaries and plan later experiments, and to draft text, as disclosed in the paper. All values come from running the code. Most comments in the notebooks that mention Claude were removed on 16 December 2026 and remain in the earlier archived releases.
+
 ## Version History
 
+- **v1.8.1** (December 2026): no new runs. README sections on per-utterance data against summaries and on the use of AI tools; `tools/plot_fig1_3_4.py` updated and `tools/relabel_fig5.py` added (y-axis label of Fig. 5).
 - **v1.8.0** (December 2026): no new runs. `tools/recompute_tables_4_5.py` (mid-gap column of Table 4, EER in Table 5, alignment check of Section III-C) and `tools/plot_fig1_3_4.py` (Figs. 1, 3 and 4); the README no longer calls every pair sample-aligned; L. Chandradeva added to the citation file.
 - **v1.7.0** (December 2026): three new seeds (11, 22, 33) per arm for the codec-augmented fine-tuning and its control, evaluated on all 22 stages, the held-out channels, the confirmatory set and real calls (`week14/`, `notebooks/week14_seeds_thunder.ipynb`, `tools/thunder/thunder_setup_w14.sh`); Table 11 now reports mean and standard deviation over seeds.
 - **v1.6.0** (December 2026): the codec-augmentation pilot repeated with all 22 stages (opus-tools 0.2), the 12 held-out channels, WhatsApp, SIM and RTCFake for A, the control and the codec model, and the intervention at layers 11, 17, 21 and 23 for the frozen detectors (`week13/`); speaker-level intervals for Table 7 (`week3/speaker_level_table7.*`). Table numbering follows the revised manuscript (the operating-point and held-out-prediction tables were removed, so the confirmatory test is Table 8, ASVspoof 2021 Table 9, the real-call intervention Table 10 and the fine-tuning pilot Table 11).
